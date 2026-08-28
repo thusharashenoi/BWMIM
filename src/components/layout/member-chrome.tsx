@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { BrandMark } from "@/components/layout/logo";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { MemberBackLink } from "@/components/member/back-link";
 import { IconArchive, IconBell } from "@/components/ui/icons";
 import { memberNav } from "@/lib/data/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -99,6 +100,7 @@ export function MemberChrome({ children }: { children: React.ReactNode }) {
         </nav>
       </header>
       <main id="member-main" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-6 outline-none sm:px-6 sm:py-8">
+        <MemberBackLink />
         {children}
       </main>
     </div>

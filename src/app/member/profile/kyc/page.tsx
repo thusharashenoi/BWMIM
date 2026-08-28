@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHeader, Surface } from "@/components/ui/page-header";
+import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 
 export default function KycPage() {
@@ -15,7 +15,8 @@ export default function KycPage() {
 
   return (
     <div>
-      <PageHeader title="KYC" description="Seeding status only. Bank edits live on the bank page." />
+      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "KYC" }]} />
+      <PageHeader title="KYC" description="Seeding status for Aadhaar, PAN and bank. Bank number edits live on the bank page." />
       <Surface>
         <div className="space-y-3">
           {rows.map(([label, value, status]) => (

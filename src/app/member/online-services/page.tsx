@@ -24,7 +24,7 @@ export default function OnlineServicesPage() {
   const services = useMemo(
     () =>
       memberServices.filter((service) => {
-        if (["overview", "online-services"].includes(service.id)) return false;
+        if (["overview", "online-services", "alerts"].includes(service.id)) return false;
         const haystack = [service.title, service.description, ...service.keywords].join(" ").toLowerCase();
         return (category === "all" || service.category === category) && haystack.includes(query.toLowerCase());
       }),

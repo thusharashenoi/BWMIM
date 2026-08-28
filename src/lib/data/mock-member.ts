@@ -36,6 +36,28 @@ export const mockPassbooks: Record<string, PassbookEntry[]> = {
   ],
 };
 
+/** Ledgers that live outside the current passbook — closed IDs and pre-UAN history. */
+export const archivedLedgers = [
+  {
+    memberId: "DLCPM00219880000055621",
+    establishmentName: "Northwind Consulting LLP",
+    establishmentCode: "DL/CPM/21988",
+    period: "Jun 2021 – Aug 2023",
+    source: "closed-member-id" as const,
+    reason: "Previous employment after date of exit. Kept here so the live passbook can stay focused on current service.",
+    entries: mockPassbooks.DLCPM00219880000055621,
+  },
+  {
+    memberId: "KABLR00008880000011220",
+    establishmentName: "Deccan Textiles Ltd.",
+    establishmentCode: "KA/BLR/00888",
+    period: "Apr 2018 – Mar 2020",
+    source: "legacy-pre-uan" as const,
+    reason: "Pre-UAN legacy PF account. These wage months are not posted in the live Member Passbook.",
+    entries: [...monthEntries(2018, 4, 12), ...monthEntries(2019, 1, 12), ...monthEntries(2020, 1, 3)],
+  },
+];
+
 export const demoSession: MemberSession = {
   schemaVersion: 3,
   uan: DEMO_UAN,

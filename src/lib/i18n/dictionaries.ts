@@ -1,6 +1,14 @@
 import type { Locale } from "@/types";
+import { bn } from "@/lib/i18n/locales/bn";
+import { gu } from "@/lib/i18n/locales/gu";
+import { kn } from "@/lib/i18n/locales/kn";
+import { ml } from "@/lib/i18n/locales/ml";
+import { mr } from "@/lib/i18n/locales/mr";
+import { pa } from "@/lib/i18n/locales/pa";
+import { ta } from "@/lib/i18n/locales/ta";
+import { te } from "@/lib/i18n/locales/te";
 
-const en = {
+export const en = {
   brand: {
     org: "Employees' Provident Fund Organisation",
     orgHi: "कर्मचारी भविष्य निधि संगठन",
@@ -48,8 +56,18 @@ const en = {
     overview: "Overview",
     onlineServices: "Online Services",
     passbook: "Passbook",
+    passbookLite: "Passbook Lite",
     claims: "Claims",
     profile: "Profile",
+    uanCard: "UAN card",
+    manageProfile: "Manage",
+    profileOverview: "Overview",
+    profileNav: "Profile sections",
+    personal: "Personal",
+    contact: "Contact",
+    kyc: "KYC",
+    bank: "Bank",
+    back: "Back",
     nomination: "e-Nomination",
     alerts: "Alerts",
     archive: "Archive & old data",
@@ -62,11 +80,17 @@ const en = {
     unreadAlerts: "{count} unread alerts",
     currentAccount: "current",
     pages: {
-      dashboardTitle: "Namaste, {name}",
+      dashboardTitle: "Welcome, {name}",
       dashboardDescription: "Review what needs attention, check recent activity and continue a service.",
       onlineServicesTitle: "Online Services",
       onlineServicesDescription: "Find records, submit requests and follow their status from one authenticated workspace.",
       passbookTitle: "EPF Passbook & Claim Status",
+      passbookLiteTitle: "Passbook Lite",
+      passbookLiteDescription: "See the last six posted wage months without opening the full ledger.",
+      profileTitle: "Profile",
+      profileDescription: "View your UAN card or manage personal, contact, KYC and bank details.",
+      uanCardTitle: "UAN card",
+      uanCardDescription: "Printable identity card with UAN, personal details and linked member IDs.",
       claimsTitle: "Claims",
       trackClaimsTitle: "Track claims",
       alertsTitle: "Notifications",
@@ -140,7 +164,9 @@ const en = {
   },
 };
 
-const hi: typeof en = {
+export type Dictionary = typeof en;
+
+export const hi: Dictionary = {
   brand: {
     org: "कर्मचारी भविष्य निधि संगठन",
     orgHi: "Employees' Provident Fund Organisation",
@@ -188,8 +214,18 @@ const hi: typeof en = {
     overview: "अवलोकन",
     onlineServices: "ऑनलाइन सेवाएँ",
     passbook: "पासबुक",
+    passbookLite: "पासबुक लाइट",
     claims: "दावे",
     profile: "प्रोफ़ाइल",
+    uanCard: "यूएएन कार्ड",
+    manageProfile: "प्रबंधित करें",
+    profileOverview: "अवलोकन",
+    profileNav: "प्रोफ़ाइल अनुभाग",
+    personal: "व्यक्तिगत",
+    contact: "संपर्क",
+    kyc: "केवाईसी",
+    bank: "बैंक",
+    back: "वापस",
     nomination: "ई-नामांकन",
     alerts: "सूचनाएँ",
     archive: "पुरालेख एवं पुराना डेटा",
@@ -202,11 +238,17 @@ const hi: typeof en = {
     unreadAlerts: "{count} अपठित सूचनाएँ",
     currentAccount: "वर्तमान",
     pages: {
-      dashboardTitle: "नमस्ते, {name}",
+      dashboardTitle: "स्वागत है, {name}",
       dashboardDescription: "ज़रूरी काम देखें, हाल की गतिविधि जाँचें और किसी सेवा को जारी रखें।",
       onlineServicesTitle: "ऑनलाइन सेवाएँ",
       onlineServicesDescription: "एक सुरक्षित कार्यस्थल से रिकॉर्ड खोजें, अनुरोध जमा करें और उनकी स्थिति देखें।",
       passbookTitle: "ईपीएफ पासबुक और दावा स्थिति",
+      passbookLiteTitle: "पासबुक लाइट",
+      passbookLiteDescription: "पूरी लेजर खोले बिना पिछले छह पोस्ट किए गए वेतन महीनों को देखें।",
+      profileTitle: "प्रोफ़ाइल",
+      profileDescription: "अपना यूएएन कार्ड देखें या व्यक्तिगत, संपर्क, केवाईसी और बैंक विवरण प्रबंधित करें।",
+      uanCardTitle: "यूएएन कार्ड",
+      uanCardDescription: "यूएएन, व्यक्तिगत विवरण और लिंक की गई सदस्य आईडी वाला प्रिंट करने योग्य पहचान पत्र।",
       claimsTitle: "दावे",
       trackClaimsTitle: "दावों की स्थिति देखें",
       alertsTitle: "सूचनाएँ",
@@ -283,14 +325,14 @@ const hi: typeof en = {
 export const dictionaries: Record<Locale, typeof en> = {
   en,
   hi,
-  ta: en,
-  te: en,
-  bn: en,
-  mr: en,
-  gu: en,
-  kn: en,
-  ml: en,
-  pa: en,
+  ta,
+  te,
+  bn,
+  mr,
+  gu,
+  kn,
+  ml,
+  pa,
 };
 
 export const localeMeta: { id: Locale; label: string; native: string }[] = [
@@ -306,4 +348,3 @@ export const localeMeta: { id: Locale; label: string; native: string }[] = [
   { id: "pa", label: "Punjabi", native: "ਪੰਜਾਬੀ" },
 ];
 
-export type Dictionary = typeof en;

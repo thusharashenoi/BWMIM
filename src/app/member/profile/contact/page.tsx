@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertBanner } from "@/components/ui/alert";
-import { PageHeader, Surface } from "@/components/ui/page-header";
+import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 
 export default function ContactProfilePage() {
@@ -12,6 +12,7 @@ export default function ContactProfilePage() {
 
   return (
     <div>
+      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "Contact details" }]} />
       <PageHeader title="Edit contact details" />
       {saved ? <AlertBanner tone="success" title="Contact details saved" className="mb-5" /> : null}
       <Surface>

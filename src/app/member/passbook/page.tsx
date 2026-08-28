@@ -58,17 +58,20 @@ export default function PassbookPage() {
     <div>
       <PageHeader
         title={t("member.pages.passbookTitle")}
-        description="Review monthly contributions for a member ID and move directly to related claim tracking."
+        description="Complete month-wise ledger for the selected member ID — every posted wage month, interest credits, print and claim status."
         actions={
-          <button type="button" className="btn-primary" onClick={() => window.print()}>
-            Download / print
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/member/passbook/lite" className="btn-ghost">Passbook Lite</Link>
+            <Link href="/member/archive" className="btn-ghost">Archive</Link>
+            <button type="button" className="btn-primary" onClick={() => window.print()}>
+              Download / print
+            </button>
+          </div>
         }
       />
-      <AlertBanner tone="info" title="Member Passbook" className="mb-6">
-        This facility is to view the Member Passbook for members registered on the Unified Member Portal. Passbook
-        will be available after 6 hours of registration. It has entries reconciled at EPFO field offices. Passbook
-        is not available for Exempted Establishment members.
+      <AlertBanner tone="info" title="Full Member Passbook" className="mb-6">
+        This is the reconciled field-office ledger. Use Passbook Lite for the last six months only.
+        Closed member IDs and pre-UAN history stay under Archive &amp; old data.
       </AlertBanner>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Link href={latestClaim ? `/member/claims/track?claim=${latestClaim.id}` : "/member/claims/track"} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:bg-navy-50">
