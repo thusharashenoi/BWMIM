@@ -28,13 +28,24 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
-    if (stored && stored in dictionaries) setLocaleState(stored);
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
+      if (stored && stored in dictionaries) {
+        setLocaleState(stored);
+        document.documentElement.lang = stored;
+      }
+    } catch {
+      // Keep the in-memory default when storage is unavailable.
+    }
   }, []);
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Locale switching should still work when storage is unavailable.
+    }
     document.documentElement.lang = next === "en" ? "en" : next;
   };
 

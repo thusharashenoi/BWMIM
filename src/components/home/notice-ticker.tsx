@@ -1,16 +1,9 @@
 "use client";
 
-const TICKER = [
-  "Passbook updates for wage months Sept–Oct 2025 are under process due to revamped ECR ledger posting. Temporary non-visibility of contributions is expected. Inconvenience is regretted.",
-  "EPFO has been improving and enhancing its services through various technical upgrades. The inconvenience caused to Members due to intermittent disruption in claim filing services is deeply regretted.",
-  "Dear Pensioner, now submit Digital Life Certificate (Jeevan Pramaan Patra) from home using Facial Authentication Technology (FAT).",
-  "A new functionality on Unified Portal has been launched to facilitate members and Employers to submit Member profile updation requests online.",
-  "PREVENT FRAUD!! Never share your UAN / Password / PAN / Aadhaar / Bank details / OTP with anyone. EPFO never asks for these over call, WhatsApp or social media.",
-  "https://www.epfindia.gov.in IS THE ONLY OFFICIAL WEBSITE OF EPFO. There is no official app other than UMANG.",
-];
+import { publicAlerts } from "@/lib/data/mock-member";
 
 export function NoticeTicker() {
-  const text = TICKER.join("   •   ");
+  const text = publicAlerts.map((notice) => `${notice.title}: ${notice.body}`).join("   •   ");
 
   return (
     <div className="border-b border-amber-200 bg-amber-50">
