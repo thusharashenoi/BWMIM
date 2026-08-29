@@ -129,3 +129,11 @@ export function IconArrow({ className }: IconProps) {
     </svg>
   );
 }
+
+export function IconBack({ className }: IconProps) {
+  return (
+    <svg className={cn("h-4 w-4", className)} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

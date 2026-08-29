@@ -32,7 +32,7 @@ export default function EpfigmsPublicPage() {
             to register a grievance with your UAN pre-filled, and to open Passbook from the same session.
           </AlertBanner>
         )}
-        <EpfigmsDesk uan={session?.uan} />
+        <EpfigmsDesk />
       </div>
     </PublicShell>
   );

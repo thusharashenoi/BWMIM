@@ -1,3 +1,5 @@
+import { primaryMemberServices } from "@/lib/data/member-services";
+
 export type NavChild = { href: string; labelKey: string; owner: "A" | "B" };
 
 export type NavItem = {
@@ -65,13 +67,8 @@ export const publicNav: NavItem[] = [
   { href: "/contact", labelKey: "nav.contact", owner: "A" },
 ];
 
-export const memberNav: NavChild[] = [
-  { href: "/member", labelKey: "member.dashboard", owner: "B" },
-  { href: "/member/passbook", labelKey: "member.passbook", owner: "B" },
-  { href: "/member/grievance", labelKey: "member.grievance", owner: "B" },
-  { href: "/member/claims", labelKey: "member.claims", owner: "B" },
-  { href: "/member/profile", labelKey: "member.profile", owner: "B" },
-  { href: "/member/nomination", labelKey: "member.nomination", owner: "B" },
-  { href: "/member/alerts", labelKey: "member.alerts", owner: "B" },
-  { href: "/member/archive", labelKey: "member.archive", owner: "B" },
-];
+export const memberNav: NavChild[] = primaryMemberServices.map((service) => ({
+  href: service.href,
+  labelKey: service.navLabelKey!,
+  owner: "B",
+}));

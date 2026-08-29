@@ -19,7 +19,7 @@ export function MemberIdSelect() {
         {session.accounts.map((account) => (
           <option key={account.memberId} value={account.memberId}>
             {account.memberId} — {account.establishmentName}
-            {account.isCurrent ? " (current)" : ""}
+            {account.isCurrent ? ` (${t("member.currentAccount")})` : ""}
           </option>
         ))}
       </select>

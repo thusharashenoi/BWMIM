@@ -2,7 +2,7 @@
 
 import { MemberIdSelect, useSelectedAccount } from "@/components/member/member-id-select";
 import { AlertBanner } from "@/components/ui/alert";
-import { PageHeader, Surface } from "@/components/ui/page-header";
+import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 import { formatInr } from "@/lib/utils";
 
@@ -13,6 +13,7 @@ export default function MemberIdPage() {
 
   return (
     <div>
+      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "Member IDs" }]} />
       <PageHeader
         title="Select member ID"
         description="This service is available. Switching IDs updates passbook, claims and balances immediately."

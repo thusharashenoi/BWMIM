@@ -73,10 +73,14 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(true);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (isLocale(stored)) {
-      setLocaleState(stored);
-      applyLang(stored);
+    try {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (isLocale(stored)) {
+        setLocaleState(stored);
+        applyLang(stored);
+      }
+    } catch {
+      // Keep the in-memory default when storage is unavailable.
     }
   }, []);
 
@@ -132,7 +136,11 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // Locale switching should still work when storage is unavailable.
+    }
     applyLang(next);
   };
 

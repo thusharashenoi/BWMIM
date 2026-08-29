@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertBanner } from "@/components/ui/alert";
-import { PageHeader, Surface } from "@/components/ui/page-header";
+import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 import { indianStates } from "@/lib/data/mock-member";
 
@@ -14,6 +14,7 @@ export default function PersonalProfilePage() {
 
   return (
     <div>
+      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "Personal details" }]} />
       <PageHeader title="Edit personal details" description="This form saves here. It does not redirect to member ID." />
       {saved ? (
         <AlertBanner tone="success" title="Saved" className="mb-5">

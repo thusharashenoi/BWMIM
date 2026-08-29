@@ -156,11 +156,24 @@ body {
     scroll-behavior: auto;
   }
 
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .animate-ticker,
   .animate-login-fade,
   .animate-login-glow,
   .animate-login-float {
     animation: none !important;
+  }
+
+  .animate-ticker {
+    padding-left: 0;
+    white-space: normal;
   }
 }
 
@@ -261,4 +274,22 @@ html[data-text-scale="lg"] .text-5xl {
 html[data-text-scale="sm"] .text-6xl,
 html[data-text-scale="lg"] .text-6xl {
   font-size: calc(3.75rem * var(--text-scale)) !important;
+}
+
+@media print {
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  main {
+    background: #fff !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertBanner } from "@/components/ui/alert";
-import { PageHeader, Surface } from "@/components/ui/page-header";
+import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 
 export default function BankProfilePage() {
@@ -12,6 +12,7 @@ export default function BankProfilePage() {
 
   return (
     <div>
+      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "Bank details" }]} />
       <PageHeader title="Edit bank details" description="Changes stay on this page after save." />
       {saved ? <AlertBanner tone="success" title="Bank details saved" className="mb-5" /> : null}
       <Surface>
