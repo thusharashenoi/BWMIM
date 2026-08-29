@@ -30,7 +30,20 @@ const config: Config = {
         ink: "#152033",
       },
       fontFamily: {
-        sans: ["var(--font-noto)", "Noto Sans", "system-ui", "sans-serif"],
+        sans: [
+          "var(--font-noto)",
+          "var(--font-deva)",
+          "var(--font-beng)",
+          "var(--font-taml)",
+          "var(--font-telu)",
+          "var(--font-gujr)",
+          "var(--font-knda)",
+          "var(--font-mlym)",
+          "var(--font-guru)",
+          "Noto Sans",
+          "system-ui",
+          "sans-serif",
+        ],
         display: ["var(--font-source)", "Source Serif 4", "Georgia", "serif"],
       },
       boxShadow: {

@@ -2,43 +2,58 @@
 
 import { ContentPage } from "@/components/layout/content-page";
 import { offices } from "@/lib/data/mock-member";
-import { officialCpfc, officialDirectory, officialHeadOffice } from "@/lib/data/official";
+import { officialCpfc, officialHeadOffice } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
+
+const dir = [1, 2, 3, 4, 5] as const;
 
 export default function ContactPage() {
+  const t = useT();
+
   return (
-    <ContentPage crumbs={[{ label: "Contact us" }]} title="Directory / Contact us">
-      <h2>{officialHeadOffice.name}</h2>
+    <ContentPage crumbs={[{ label: t("nav.contact") }]} title={t("pg.contactTitle")}>
+      <h2>{t("official.hoName")}</h2>
       <p>
-        {officialHeadOffice.lines.map((line) => (
-          <span key={line}>
-            {line}
-            <br />
-          </span>
-        ))}
-        Telephone: {officialHeadOffice.phone}
+        <span>
+          {t("official.hoLine1")}
+          <br />
+        </span>
+        <span>
+          {t("official.hoLine2")}
+          <br />
+        </span>
+        <span>
+          {t("official.hoLine3")}
+          <br />
+        </span>
+        <span>
+          {t("official.hoLine4")}
+          <br />
+        </span>
+        {t("pg.telephone")}: {officialHeadOffice.phone}
         <br />
-        FAX: {officialHeadOffice.fax}
+        {t("pg.fax")}: {officialHeadOffice.fax}
         <br />
-        E-mail: {officialHeadOffice.email}
+        {t("pg.email")}: {officialHeadOffice.email}
       </p>
       <p>
-        <strong>CPFC:</strong> {officialCpfc.name}
+        <strong>{t("pg.cpfc")}:</strong> {officialCpfc.name}
         <br />
-        National helpline {officialHeadOffice.helpline} ({officialHeadOffice.helplineHours})
+        {t("pg.nationalHelpline")} {officialHeadOffice.helpline} ({t("footer.helplineHours")})
         <br />
-        {officialHeadOffice.sms}
+        {t("office.sms")}
         <br />
-        {officialHeadOffice.missedCall}
+        {t("office.missedCall")}
       </p>
-      <h2>Other establishments</h2>
+      <h2>{t("pg.otherEst")}</h2>
       <ul>
-        {officialDirectory.map((item) => (
-          <li key={item.title}>
-            <strong>{item.title}</strong> — {item.body}
+        {dir.map((i) => (
+          <li key={i}>
+            <strong>{t(`dir.t${i}`)}</strong> — {t(`dir.b${i}`)}
           </li>
         ))}
       </ul>
-      <h2>Locate an EPF office (A–Z)</h2>
+      <h2>{t("pg.locate")}</h2>
       <ul className="grid sm:grid-cols-2 md:grid-cols-3">
         {offices.map((office) => (
           <li key={office}>{office}</li>

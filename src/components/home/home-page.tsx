@@ -135,7 +135,7 @@ export function HomePage() {
               rel="noreferrer"
               className="rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-semibold text-navy-800 hover:bg-navy-50"
             >
-              {link.label}
+              {t(link.labelKey)}
             </a>
           ))}
         </div>

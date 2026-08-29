@@ -20,13 +20,12 @@ export default function PassbookLitePage() {
         description={t("member.pages.passbookLiteDescription")}
         actions={
           <Link href="/member/passbook" className="btn-primary">
-            Open full passbook
+            {t("lite.openFull")}
           </Link>
         }
       />
-      <AlertBanner tone="info" title="How this differs from Passbook" className="mb-6">
-        Passbook Lite is a recent snapshot only — typically the last six posted wage months for the member ID you select.
-        It does not replace the full ledger or archived employment history.
+      <AlertBanner tone="info" title={t("lite.diffTitle")} className="mb-6">
+        {t("lite.diffBody")}
       </AlertBanner>
       <PassbookLitePanel />
     </div>

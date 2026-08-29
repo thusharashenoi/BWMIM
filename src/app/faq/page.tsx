@@ -1,19 +1,23 @@
 "use client";
 
 import { ContentPage } from "@/components/layout/content-page";
-import { officialFaqs } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
+
+const faqItems = [1, 2, 3, 4, 5] as const;
 
 export default function FaqPage() {
+  const t = useT();
+
   return (
     <ContentPage
-      crumbs={[{ label: "FAQs" }]}
-      title="Frequently asked questions"
-      description="From the official EPFO FAQ — UAN, claims, passbook and grievances."
+      crumbs={[{ label: t("nav.faq") }]}
+      title={t("faq.title")}
+      description={t("faq.description")}
     >
-      {officialFaqs.map((item) => (
-        <div key={item.q}>
-          <h2>{item.q}</h2>
-          <p>{item.a}</p>
+      {faqItems.map((i) => (
+        <div key={i}>
+          <h2>{t(`faq.q${i}`)}</h2>
+          <p>{t(`faq.a${i}`)}</p>
         </div>
       ))}
     </ContentPage>

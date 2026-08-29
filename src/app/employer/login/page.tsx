@@ -2,34 +2,32 @@
 
 import { ContentPage } from "@/components/layout/content-page";
 import { AlertBanner } from "@/components/ui/alert";
+import { useT } from "@/lib/i18n/locale-context";
 
 export default function EmployerLoginPage() {
+  const t = useT();
+
   return (
     <ContentPage
-      crumbs={[{ label: "Employer e-Sewa" }]}
-      title="Welcome Employers"
-      description="Unified Employer Portal — establishment sign in."
+      crumbs={[{ label: t("nav.employerPortal") }]}
+      title={t("pg.empWelcome")}
+      description={t("pg.empDesc")}
     >
-      <AlertBanner tone="info" title="Instructions">
-        Please create your permanent login id and password of your choice after the first login. In case you have
-        forgotten the password / login id, use Forgot Password to get the same through SMS on your registered mobile
-        number. If the account is locked due to repeated use of a wrong password, use Unlock Account.
+      <AlertBanner tone="info" title={t("form.instructions")}>
+        {t("pg.empInstr")}
       </AlertBanner>
-      <p className="mt-4 text-sm text-navy-700">
-        For all news and updates on EPF, subscribe to the official YouTube, Instagram, X / Twitter, Facebook and
-        LinkedIn channels of EPFO. No last date is declared by EPFO for filing nomination.
-      </p>
+      <p className="mt-4 text-sm text-navy-700">{t("pg.empNews")}</p>
       <form className="mt-6 grid max-w-lg gap-4">
         <label>
-          <span className="label">Establishment ID / LIN</span>
+          <span className="label">{t("pg.estId")}</span>
           <input className="input" />
         </label>
         <label>
-          <span className="label">Password</span>
+          <span className="label">{t("login.password")}</span>
           <input className="input" type="password" />
         </label>
         <button type="button" className="btn-primary w-fit">
-          Sign in
+          {t("login.signIn")}
         </button>
       </form>
     </ContentPage>

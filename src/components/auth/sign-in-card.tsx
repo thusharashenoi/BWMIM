@@ -54,20 +54,20 @@ export function SignInCard({
         </div>
       ) : null}
       {error ? (
-        <AlertBanner tone="danger" title="Could not sign in" className="mt-4">
+        <AlertBanner tone="danger" title={t("login.failed")} className="mt-4">
           {error}
         </AlertBanner>
       ) : null}
 
       <label className="label mt-5" htmlFor="uan">
-        UAN Number *
+        {t("login.uan")} *
       </label>
       <input
         id="uan"
         name="uan"
         inputMode="numeric"
         autoComplete="username"
-        placeholder="Paste or type 12-digit UAN"
+        placeholder={t("login.uanPlaceholder")}
         className="input"
         value={uan}
         onChange={(e) => setUan(e.target.value.replace(/[^\d]/g, "").slice(0, 12))}
@@ -77,11 +77,11 @@ export function SignInCard({
         }}
       />
       {!minimal ? (
-        <p className="mt-1.5 text-xs text-navy-700">Pasting is allowed. Official portal blocked paste — this redesign does not.</p>
+        <p className="mt-1.5 text-xs text-navy-700">{t("login.pasteHint")}</p>
       ) : null}
 
       <label className="label mt-5" htmlFor="password">
-        Password *
+        {t("login.password")} *
       </label>
       <input
         id="password"
@@ -99,7 +99,7 @@ export function SignInCard({
 
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="submit" className="btn-primary">
-          Sign in
+          {t("login.signIn")}
         </button>
         <button
           type="button"
@@ -110,13 +110,13 @@ export function SignInCard({
             setError(null);
           }}
         >
-          Reset
+          {t("login.reset")}
         </button>
       </div>
 
       {!minimal ? <p className="mt-5 text-xs text-navy-600">{t("login.demo")}</p> : null}
       <Link href="/forgot-password" className="mt-4 inline-block text-sm font-semibold text-navy-800 hover:underline">
-        Forgot Password?
+        {t("login.forgotShort")}
       </Link>
     </form>
   );

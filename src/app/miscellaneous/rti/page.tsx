@@ -1,19 +1,21 @@
 "use client";
 
 import { ContentPage } from "@/components/layout/content-page";
-import { officialRti } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
 
 export default function RtiPage() {
+  const t = useT();
+
   return (
-    <ContentPage crumbs={[{ label: "RTI" }]} title="Right to Information">
-      <p>{officialRti}</p>
-      <h2>Resources</h2>
+    <ContentPage crumbs={[{ label: t("nav.rti") }]} title={t("pg.rtiTitle")}>
+      <p>{t("official.rti")}</p>
+      <h2>{t("pg.rtiResources")}</h2>
       <ul>
-        <li>RTI Online</li>
-        <li>A Brief</li>
-        <li>Information Handbook</li>
-        <li>Guide to Information Seekers</li>
-        <li>Guidelines for Filing Complaints with EPFO Vigilance</li>
+        <li>{t("pg.rtiOnline")}</li>
+        <li>{t("pg.rtiBrief")}</li>
+        <li>{t("pg.rtiHandbook")}</li>
+        <li>{t("pg.rtiGuide")}</li>
+        <li>{t("pg.rtiVigilance")}</li>
       </ul>
     </ContentPage>
   );

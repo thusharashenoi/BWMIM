@@ -5,8 +5,10 @@ import Link from "next/link";
 import { ContentPage } from "@/components/layout/content-page";
 import { AccessibleCaptcha } from "@/components/ui/captcha";
 import { AlertBanner } from "@/components/ui/alert";
+import { useT } from "@/lib/i18n/locale-context";
 
 export default function DeathClaimNomineePage() {
+  const t = useT();
   const [captchaOk, setCaptchaOk] = useState(false);
   const [consent, setConsent] = useState(false);
   const [hideAadhaar, setHideAadhaar] = useState(true);
@@ -15,8 +17,8 @@ export default function DeathClaimNomineePage() {
 
   return (
     <ContentPage
-      crumbs={[{ href: "/login", label: "Beneficiary Login" }, { label: "Death claim by nominee" }]}
-      title="Nominee Login Form for Death Claims"
+      crumbs={[{ href: "/login", label: t("death.crumbLogin") }, { label: t("death.crumb") }]}
+      title={t("death.title")}
     >
       <div className="not-prose grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <form
@@ -27,9 +29,9 @@ export default function DeathClaimNomineePage() {
           }}
         >
           <div className="mb-6 flex items-center justify-between border-b border-amber-700/40 pb-3">
-            <h2 className="font-semibold text-amber-900">Nominee Login Form for Death Claims</h2>
+            <h2 className="font-semibold text-amber-900">{t("death.title")}</h2>
             <Link href="/login" className="text-sm font-semibold text-navy-800 hover:underline">
-              Home
+              {t("form.home")}
             </Link>
           </div>
           <div className="grid gap-4">
@@ -37,18 +39,18 @@ export default function DeathClaimNomineePage() {
               <span className="label">
                 UAN <span className="text-rose-600">*</span>
               </span>
-              <input className="input" inputMode="numeric" placeholder="Enter UAN of Member" />
+              <input className="input" inputMode="numeric" placeholder={t("death.uanPh")} />
             </label>
             <label>
               <span className="label">
-                Aadhaar of the beneficiary <span className="text-rose-600">*</span>
+                {t("death.aadhaar")} <span className="text-rose-600">*</span>
               </span>
               <span className="relative block">
                 <input
                   className="input pr-10"
                   type={hideAadhaar ? "password" : "text"}
                   inputMode="numeric"
-                  placeholder="Enter Aadhaar of Beneficiary"
+                  placeholder={t("death.aadhaarPh")}
                   value={aadhaar}
                   onChange={(e) => setAadhaar(e.target.value.replace(/\D/g, "").slice(0, 12))}
                 />
@@ -57,19 +59,19 @@ export default function DeathClaimNomineePage() {
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-navy-700"
                   onClick={() => setHideAadhaar((v) => !v)}
                 >
-                  {hideAadhaar ? "Show" : "Hide"}
+                  {hideAadhaar ? t("form.show") : t("form.hide")}
                 </button>
               </span>
             </label>
             <label>
               <span className="label">
-                Name of the beneficiary <span className="text-rose-600">*</span>
+                {t("death.name")} <span className="text-rose-600">*</span>
               </span>
-              <input className="input" placeholder="Enter Name of Beneficiary" />
+              <input className="input" placeholder={t("death.namePh")} />
             </label>
             <label>
               <span className="label">
-                Date of Birth of the beneficiary <span className="text-rose-600">*</span>
+                {t("death.dob")} <span className="text-rose-600">*</span>
               </span>
               <input className="input" type="date" />
             </label>
@@ -81,31 +83,27 @@ export default function DeathClaimNomineePage() {
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
               />
-              <span>
-                I consent to Aadhaar-based authentication for filing this death claim as nominee / family member. The
-                details entered must match EPFO records.
-              </span>
+              <span>{t("death.consent")}</span>
             </label>
             <button type="submit" className="btn-primary w-fit">
-              Continue
+              {t("common.continue")}
             </button>
             {submitted ? (
-              <AlertBanner tone="success" title="Details accepted">
-                Your nominee login details have been captured. Keep the death certificate, bank proof and date-of-birth
-                proof ready as PDF (max 2 MB).
+              <AlertBanner tone="success" title={t("death.accepted")}>
+                {t("death.acceptedBody")}
               </AlertBanner>
             ) : null}
           </div>
         </form>
 
         <aside className="rounded-2xl border border-navy-200 bg-navy-50 p-6">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-navy-900 underline">Instructions</h3>
+          <h3 className="text-sm font-bold uppercase tracking-wide text-navy-900 underline">{t("form.instructions")}</h3>
           <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-navy-800">
-            <li>Information must match EPFO records of the deceased member and the nominee.</li>
-            <li>A valid mobile number linked to the beneficiary Aadhaar is required for OTP.</li>
-            <li>Keep bank account details ready for credit of the claim amount.</li>
-            <li>Required documents: death certificate, bank proof, and date-of-birth proof.</li>
-            <li>Uploads must be PDF only, maximum 2 MB, with no spaces in the file name.</li>
+            <li>{t("death.i1")}</li>
+            <li>{t("death.i2")}</li>
+            <li>{t("death.i3")}</li>
+            <li>{t("death.i4")}</li>
+            <li>{t("death.i5")}</li>
           </ol>
         </aside>
       </div>

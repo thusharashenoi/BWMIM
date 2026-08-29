@@ -2,66 +2,36 @@
 
 import { useEffect } from "react";
 import { IconClose } from "@/components/ui/icons";
+import { useT } from "@/lib/i18n/locale-context";
 
 export function ImportantUpdateBody() {
+  const t = useT();
   return (
     <div className="text-[15px] leading-relaxed text-navy-950">
       <div className="flex items-center gap-2">
         <Megaphone />
-        <h2 className="font-display text-xl font-semibold text-amber-800">Important Update</h2>
+        <h2 className="font-display text-xl font-semibold text-amber-800">{t("umang.title")}</h2>
       </div>
       <div className="mt-2 h-px bg-amber-700/70" />
-      <p className="mt-5">
-        The facility for Direct UAN Allotment and UAN Activation through this portal has been discontinued.
-      </p>
-      <p className="mt-3">
-        You can now generate or activate your UAN through Aadhaar-based Face Authentication (FAT) on the{" "}
-        <strong>UMANG App</strong>.
-      </p>
-      <p className="mt-5 font-semibold">To proceed:</p>
+      <p className="mt-5">{t("umang.p1")}</p>
+      <p className="mt-3">{t("umang.p2")}</p>
+      <p className="mt-5 font-semibold">{t("umang.proceed")}</p>
       <ul className="mt-2 list-disc space-y-1.5 pl-5">
-        <li>Download the UMANG App from the Google Play Store or Apple App Store.</li>
-        <li>Select EPFO Services.</li>
-        <li>
-          Choose &quot;UAN Allotment and Activation&quot; or &quot;UAN Activation&quot; under &quot;UAN Services
-          Through Face Auth&quot; and follow the instructions.
-        </li>
+        <li>{t("umang.step1")}</li>
+        <li>{t("umang.step2")}</li>
+        <li>{t("umang.step3")}</li>
       </ul>
-      <p className="mt-5">For assistance, contact:</p>
+      <p className="mt-5">{t("umang.assist")}</p>
       <p className="mt-1 flex items-center gap-2 font-semibold">
         <PhoneIcon />
-        14470 (EPFO Helpdesk)
-      </p>
-
-      <div className="my-8 h-px bg-amber-700/50" />
-
-      <div className="flex items-center gap-2">
-        <Megaphone />
-        <h2 className="font-display text-xl font-semibold text-amber-800">महत्वपूर्ण सूचना</h2>
-      </div>
-      <div className="mt-2 h-px bg-amber-700/70" />
-      <p className="mt-5">
-        इस पोर्टल के माध्यम से प्रत्यक्ष यूएएन आवंटन और यूएएन सक्रियण की सुविधा बंद कर दी गई है।
-      </p>
-      <p className="mt-3">
-        अब आप आधार आधारित फेस ऑथेंटिकेशन के माध्यम से यूएएन <strong>UMANG ऐप</strong> पर जनरेट / सक्रिय कर सकते हैं।
-      </p>
-      <p className="mt-5 font-semibold">आगे बढ़ने के लिए:</p>
-      <ul className="mt-2 list-disc space-y-1.5 pl-5">
-        <li>Google Play Store या Apple App Store से UMANG ऐप डाउनलोड करें।</li>
-        <li>EPFO सेवाएँ चुनें।</li>
-        <li>फेस ऑथ के अंतर्गत “UAN Allotment and Activation” या “UAN Activation” चुनें और निर्देशों का पालन करें।</li>
-      </ul>
-      <p className="mt-5">सहायता के लिए संपर्क करें:</p>
-      <p className="mt-1 flex items-center gap-2 font-semibold">
-        <PhoneIcon />
-        14470 (EPFO हेल्पडेस्क)
+        {t("umang.helpdesk")}
       </p>
     </div>
   );
 }
 
 export function ImportantUpdateModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const t = useT();
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -75,7 +45,7 @@ export function ImportantUpdateModal({ open, onClose }: { open: boolean; onClose
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <button type="button" className="absolute inset-0 bg-navy-950/45" aria-label="Close" onClick={onClose} />
+      <button type="button" className="absolute inset-0 bg-navy-950/45" aria-label={t("umang.close")} onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
@@ -86,12 +56,12 @@ export function ImportantUpdateModal({ open, onClose }: { open: boolean; onClose
           type="button"
           className="absolute right-4 top-4 rounded-full p-1.5 text-navy-500 hover:bg-navy-50 hover:text-navy-900"
           onClick={onClose}
-          aria-label="Close"
+          aria-label={t("umang.close")}
         >
           <IconClose />
         </button>
         <span id="important-update-title" className="sr-only">
-          Important Update
+          {t("umang.title")}
         </span>
         <ImportantUpdateBody />
       </div>

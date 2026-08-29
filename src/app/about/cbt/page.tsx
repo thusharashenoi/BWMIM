@@ -1,24 +1,23 @@
 "use client";
 
 import { ContentPage } from "@/components/layout/content-page";
-import { officialCbtComposition } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
+
+const cbtKeys = ["cbt.c1", "cbt.c2", "cbt.c3", "cbt.c4", "cbt.c5", "cbt.c6", "cbt.c7"] as const;
 
 export default function CbtPage() {
+  const t = useT();
+
   return (
     <ContentPage
-      crumbs={[{ href: "/about", label: "About EPFO" }, { label: "Central Board of Trustees" }]}
-      title="Central Board of Trustees, Employees' Provident Fund"
+      crumbs={[{ href: "/about", label: t("nav.about") }, { label: t("nav.cbt") }]}
+      title={t("pg.cbtTitle")}
     >
-      <p>
-        The Act and the Schemes framed thereunder are administered by a tri-partite Board known as the Central Board of
-        Trustees, Employees&apos; Provident Fund. The Board is a statutory body established by the Employees&apos; Provident
-        Funds and Miscellaneous Provisions Act, 1952. It administers the EPF Scheme 1952, the EPS 1995 and the EDLI
-        Scheme 1976. An Executive Committee is chosen from CBT members to assist the Board on administrative matters.
-      </p>
-      <h2>Composition</h2>
+      <p>{t("pg.cbtLead")}</p>
+      <h2>{t("pg.composition")}</h2>
       <ul>
-        {officialCbtComposition.map((item) => (
-          <li key={item}>{item}</li>
+        {cbtKeys.map((key) => (
+          <li key={key}>{t(key)}</li>
         ))}
       </ul>
     </ContentPage>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { DocumentMetadata, WorkflowStatus } from "@/types";
+import { useT } from "@/lib/i18n/locale-context";
 import { cn } from "@/lib/utils";
 
 const statusStyles: Record<string, string> = {
@@ -17,9 +18,12 @@ const statusStyles: Record<string, string> = {
 };
 
 export function StatusBadge({ status }: { status: WorkflowStatus | string }) {
+  const t = useT();
+  const key = `status.${status}`;
+  const label = t(key);
   return (
     <span className={cn("inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize", statusStyles[status] ?? statusStyles.draft)}>
-      {status.replaceAll("-", " ")}
+      {label === key ? status.replaceAll("-", " ") : label}
     </span>
   );
 }

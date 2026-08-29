@@ -1,20 +1,20 @@
 "use client";
 
 import { ContentPage } from "@/components/layout/content-page";
-import { officialIwIntro, officialSsaCountries } from "@/lib/data/official";
+import { officialSsaCountries } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
 
 export default function IwPage() {
+  const t = useT();
+
   return (
     <ContentPage
-      crumbs={[{ href: "/services", label: "Our Services" }, { label: "International Workers" }]}
-      title="International Workers"
+      crumbs={[{ href: "/services", label: t("nav.services") }, { label: t("nav.forIw") }]}
+      title={t("nav.forIw")}
     >
-      <p>{officialIwIntro}</p>
-      <h2>Operating Social Security Agreements</h2>
-      <p>
-        For online generation of Certificate of Coverage (CoC), use the International Workers Portal. The worker
-        applies on the IW portal; the employer verifies; the Regional Office issues the CoC.
-      </p>
+      <p>{t("official.iwIntro")}</p>
+      <h2>{t("pg.ssa")}</h2>
+      <p>{t("pg.coc")}</p>
       <ul className="grid sm:grid-cols-2">
         {officialSsaCountries.map((country) => (
           <li key={country}>{country}</li>

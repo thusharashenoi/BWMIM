@@ -4,21 +4,23 @@ import { useState } from "react";
 import Link from "next/link";
 import { ContentPage } from "@/components/layout/content-page";
 import { AccessibleCaptcha } from "@/components/ui/captcha";
-
-const steps = ["Verify mobile", "Member details", "UAN allotment / linking"];
+import { useT } from "@/lib/i18n/locale-context";
+import { DEMO_UAN } from "@/lib/data/mock-member";
 
 export default function UanForExistingPfPage() {
+  const t = useT();
   const [step, setStep] = useState(0);
   const [mobile, setMobile] = useState("");
   const [captchaOk, setCaptchaOk] = useState(false);
   const [otp, setOtp] = useState("");
   const [name, setName] = useState("");
   const [memberId, setMemberId] = useState("");
+  const steps = [t("existing.s1"), t("existing.s2"), t("existing.s3")];
 
   return (
     <ContentPage
-      crumbs={[{ href: "/login", label: "Member e-Sewa" }, { label: "UAN for Existing PF" }]}
-      title="UAN Allotment For Existing PF Account"
+      crumbs={[{ href: "/login", label: t("nav.memberPortal") }, { label: t("existing.crumb") }]}
+      title={t("existing.title")}
     >
       <ol className="not-prose relative mb-10 flex items-start justify-between gap-2">
         <span className="absolute left-[16%] right-[16%] top-5 h-px bg-navy-200" aria-hidden />
@@ -38,9 +40,9 @@ export default function UanForExistingPfPage() {
 
       <div className="not-prose rounded-2xl border border-navy-100 bg-white p-6 md:p-8">
         <div className="mb-6 flex items-center justify-between border-b border-amber-700/40 pb-3">
-          <h2 className="font-semibold text-amber-900">UAN Allotment For Existing PF Account</h2>
+          <h2 className="font-semibold text-amber-900">{t("existing.title")}</h2>
           <Link href="/login" className="text-sm font-semibold text-navy-800 hover:underline">
-            Home
+            {t("form.home")}
           </Link>
         </div>
 
@@ -53,11 +55,11 @@ export default function UanForExistingPfPage() {
             }}
           >
             <label>
-              <span className="label">Aadhaar Linked Mobile</span>
+              <span className="label">{t("existing.mobile")}</span>
               <input
                 className="input"
                 inputMode="numeric"
-                placeholder="Enter Mobile Number"
+                placeholder={t("existing.mobilePh")}
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
               />
@@ -65,11 +67,7 @@ export default function UanForExistingPfPage() {
             <AccessibleCaptcha variant="outline" onValidChange={setCaptchaOk} />
             <div className="flex justify-center gap-3">
               <button type="submit" className="btn-primary">
-                Get OTP
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" strokeWidth="1.7" />
-                  <path d="M11 17h2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                </svg>
+                {t("existing.getOtp")}
               </button>
               <button
                 type="button"
@@ -79,11 +77,7 @@ export default function UanForExistingPfPage() {
                   setCaptchaOk(false);
                 }}
               >
-                Reset
-                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M4 12a8 8 0 101.6-4.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-                  <path d="M4 5v4h4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                {t("login.reset")}
               </button>
             </div>
           </form>
@@ -98,29 +92,29 @@ export default function UanForExistingPfPage() {
             }}
           >
             <label>
-              <span className="label">OTP sent to {mobile}</span>
+              <span className="label">{t("existing.otpTo", { mobile })}</span>
               <input
                 className="input"
                 inputMode="numeric"
-                placeholder="Enter OTP"
+                placeholder={t("existing.otpPh")}
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
               />
             </label>
             <label>
-              <span className="label">Name as in PF records</span>
+              <span className="label">{t("existing.name")}</span>
               <input className="input" value={name} onChange={(e) => setName(e.target.value)} />
             </label>
             <label>
-              <span className="label">PF / member ID</span>
+              <span className="label">{t("existing.pfId")}</span>
               <input className="input" value={memberId} onChange={(e) => setMemberId(e.target.value)} />
             </label>
             <div className="flex justify-center gap-3">
               <button type="submit" className="btn-primary">
-                Continue
+                {t("common.continue")}
               </button>
               <button type="button" className="btn-ghost" onClick={() => setStep(0)}>
-                Back
+                {t("member.back")}
               </button>
             </div>
           </form>
@@ -128,13 +122,10 @@ export default function UanForExistingPfPage() {
 
         {step === 2 ? (
           <div className="mx-auto max-w-md text-center">
-            <p className="text-lg font-semibold text-navy-950">UAN allotted and linked</p>
-            <p className="mt-3 text-sm text-navy-700">
-              Your Universal Account Number is <strong>100012345678</strong>. Use it to sign in to Member e-Sewa,
-              Passbook and grievances.
-            </p>
+            <p className="text-lg font-semibold text-navy-950">{t("existing.done")}</p>
+            <p className="mt-3 text-sm text-navy-700">{t("existing.doneBody", { uan: DEMO_UAN })}</p>
             <Link href="/login" className="btn-primary mt-6">
-              Go to sign in
+              {t("existing.goSignIn")}
             </Link>
           </div>
         ) : null}

@@ -2,23 +2,27 @@
 
 import Link from "next/link";
 import { ContentPage } from "@/components/layout/content-page";
-import { officialForPensioners, officialPensionerServices } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
+
+const serviceKeys = ["penS.s1", "penS.s2", "penS.s3", "penS.s4", "penS.s5"] as const;
 
 export default function PensionersServicesPage() {
+  const t = useT();
+
   return (
     <ContentPage
-      crumbs={[{ href: "/services", label: "Our Services" }, { label: "For Pensioners" }]}
-      title="For Pensioners"
+      crumbs={[{ href: "/services", label: t("nav.services") }, { label: t("nav.forPensioners") }]}
+      title={t("nav.forPensioners")}
     >
-      <p>{officialForPensioners}</p>
-      <h2>Services</h2>
+      <p>{t("official.forPensioners")}</p>
+      <h2>{t("pg.servicesHeading")}</h2>
       <ul>
-        {officialPensionerServices.map((item) => (
-          <li key={item}>{item}</li>
+        {serviceKeys.map((key) => (
+          <li key={key}>{t(key)}</li>
         ))}
       </ul>
       <Link href="/pensioners" className="btn-primary mt-2">
-        Open Pensioners&apos; Portal
+        {t("pg.openPensioners")}
       </Link>
     </ContentPage>
   );

@@ -195,16 +195,16 @@ export const officialOnlineServices = [
 ];
 
 export const officialRelatedLinks = [
-  { href: "https://eshram.gov.in/", label: "e-Shram Portal" },
-  { href: "https://web.umang.gov.in/", label: "UMANG" },
-  { href: "https://labour.gov.in/", label: "Ministry of Labour & Employment" },
-  { href: "https://www.esic.gov.in/", label: "Employees' State Insurance Corporation" },
-  { href: "https://www.ncs.gov.in/", label: "National Career Service" },
-  { href: "https://shebox.wcd.gov.in/", label: "SHe-Box Portal" },
-  { href: "https://shramsuvidha.gov.in/", label: "Shram Suvidha Portal" },
-  { href: "https://www.ilo.org/", label: "International Labour Organisation" },
-  { href: "https://labourbureau.gov.in/", label: "Labour Bureau" },
-  { href: "https://ww1.issa.int/", label: "International Social Security Association" },
+  { href: "https://eshram.gov.in/", labelKey: "links.eshram" },
+  { href: "https://web.umang.gov.in/", labelKey: "links.umang" },
+  { href: "https://labour.gov.in/", labelKey: "links.labour" },
+  { href: "https://www.esic.gov.in/", labelKey: "links.esic" },
+  { href: "https://www.ncs.gov.in/", labelKey: "links.ncs" },
+  { href: "https://shebox.wcd.gov.in/", labelKey: "links.shebox" },
+  { href: "https://shramsuvidha.gov.in/", labelKey: "links.shram" },
+  { href: "https://www.ilo.org/", labelKey: "links.ilo" },
+  { href: "https://labourbureau.gov.in/", labelKey: "links.labourBureau" },
+  { href: "https://ww1.issa.int/", labelKey: "links.issa" },
 ];
 
 export const officialFaqs = [

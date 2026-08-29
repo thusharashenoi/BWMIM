@@ -9,7 +9,6 @@ import { PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 import { memberServices } from "@/lib/data/member-services";
 import { mockPassbooks } from "@/lib/data/mock-member";
-import { CALENDAR_MONTHS } from "@/lib/months";
 import { useT } from "@/lib/i18n/locale-context";
 import { formatInrExact } from "@/lib/utils";
 
@@ -58,43 +57,42 @@ export default function PassbookPage() {
     <div>
       <PageHeader
         title={t("member.pages.passbookTitle")}
-        description="Complete month-wise ledger for the selected member ID — every posted wage month, interest credits, print and claim status."
+        description={t("pb.desc")}
         actions={
           <div className="flex flex-wrap gap-2">
-            <Link href="/member/passbook/lite" className="btn-ghost">Passbook Lite</Link>
-            <Link href="/member/archive" className="btn-ghost">Archive</Link>
+            <Link href="/member/passbook/lite" className="btn-ghost">{t("member.passbookLite")}</Link>
+            <Link href="/member/archive" className="btn-ghost">{t("pb.archive")}</Link>
             <button type="button" className="btn-primary" onClick={() => window.print()}>
-              Download / print
+              {t("prof.downloadPrint")}
             </button>
           </div>
         }
       />
-      <AlertBanner tone="info" title="Full Member Passbook" className="mb-6">
-        This is the reconciled field-office ledger. Use Passbook Lite for the last six months only.
-        Closed member IDs and pre-UAN history stay under Archive &amp; old data.
+      <AlertBanner tone="info" title={t("pb.fullTitle")} className="mb-6">
+        {t("pb.fullBody")}
       </AlertBanner>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Link href={latestClaim ? `/member/claims/track?claim=${latestClaim.id}` : "/member/claims/track"} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:bg-navy-50">
-          <span className="text-xs font-semibold uppercase tracking-wider text-navy-600">Claim status</span>
-          <strong className="mt-2 block text-sm">{latestClaim?.id ?? "No claim for this member ID"}</strong>
-          {latestClaim ? <span className="mt-3 block"><StatusBadge status={latestClaim.status} /></span> : <span className="mt-2 block text-xs text-navy-600">Check all claims</span>}
+          <span className="text-xs font-semibold uppercase tracking-wider text-navy-600">{t("pb.claimStatus")}</span>
+          <strong className="mt-2 block text-sm">{latestClaim?.id ?? t("pb.noClaim")}</strong>
+          {latestClaim ? <span className="mt-3 block"><StatusBadge status={latestClaim.status} /></span> : <span className="mt-2 block text-xs text-navy-600">{t("pb.checkAll")}</span>}
         </Link>
         <Link href={claimsService.href} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:bg-navy-50">
-          <strong className="text-sm">{claimsService.title}</strong>
-          <span className="mt-1 block text-xs text-navy-600">{claimsService.description}</span>
+          <strong className="text-sm">{t(claimsService.titleKey)}</strong>
+          <span className="mt-1 block text-xs text-navy-600">{t(claimsService.descriptionKey)}</span>
         </Link>
         <Link href={grievanceService.href} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:bg-navy-50">
-          <strong className="text-sm">{grievanceService.title}</strong>
-          <span className="mt-1 block text-xs text-navy-600">Report a contribution or ledger issue.</span>
+          <strong className="text-sm">{t(grievanceService.titleKey)}</strong>
+          <span className="mt-1 block text-xs text-navy-600">{t("pb.report")}</span>
         </Link>
       </div>
       <Surface>
         <div className="grid gap-4 md:grid-cols-2">
           <MemberIdSelect />
           <label>
-            <span className="label">Calendar year filter</span>
+            <span className="label">{t("pb.yearFilter")}</span>
             <select className="input" value={year} onChange={(e) => setYear(e.target.value)}>
-              <option value="all">All years</option>
+              <option value="all">{t("pb.allYears")}</option>
               {years.map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -105,34 +103,34 @@ export default function PassbookPage() {
         </div>
         <div className="mt-6 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <caption className="sr-only">Monthly EPF contribution entries for {account.establishmentName}</caption>
+            <caption className="sr-only">{t("lite.caption")} — {account.establishmentName}</caption>
             <thead>
-              <tr className="border-b border-navy-100 text-xs uppercase tracking-wider text-navy-600">
-                <th scope="col" className="py-2 pr-4">Wage month</th>
-                <th scope="col" className="py-2 pr-4 text-right">Employee</th>
-                <th scope="col" className="py-2 pr-4 text-right">Employer</th>
-                <th scope="col" className="py-2 pr-4 text-right">Pension</th>
-                <th scope="col" className="py-2 pr-4 text-right">Interest</th>
-                <th scope="col" className="py-2">Remarks</th>
+              <tr className="border-b border-navy-100 text-xs font-semibold tracking-wide text-navy-600">
+                <th scope="col" className="py-2 pr-4">{t("pb.wageMonth")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("lite.employee")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("lite.employer")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("lite.pension")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("pb.interest")}</th>
+                <th scope="col" className="py-2">{t("pb.remarks")}</th>
               </tr>
             </thead>
             <tbody>
               {visible.map((row) => (
                 <tr key={`${row.year}-${row.month}`} className="border-b border-navy-50">
                   <th scope="row" className="whitespace-nowrap py-2 pr-4 font-medium">
-                    {CALENDAR_MONTHS[row.month - 1].en} {row.year}
+                    {t(`months.m${row.month}`)} {row.year}
                   </th>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{formatInrExact(row.employeeShare)}</td>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{formatInrExact(row.employerShare)}</td>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{formatInrExact(row.pensionShare)}</td>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{row.interest ? formatInrExact(row.interest) : "—"}</td>
-                  <td className="py-2 text-navy-700">{row.remarks}</td>
+                  <td className="py-2 text-navy-700">{row.remarks.toLowerCase().includes("interest") ? t("pb.interestCredit") : t("pb.monthly")}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr className="font-semibold">
-                <th scope="row" className="pt-3 pr-4">Total</th>
+                <th scope="row" className="pt-3 pr-4">{t("pb.total")}</th>
                 <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.employeeShare)}</td>
                 <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.employerShare)}</td>
                 <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.pensionShare)}</td>

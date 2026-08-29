@@ -6,11 +6,12 @@ import { EmptyState } from "@/components/member/workflow-primitives";
 import { AlertBanner } from "@/components/ui/alert";
 import { PageHeader, Surface } from "@/components/ui/page-header";
 import { archivedLedgers } from "@/lib/data/mock-member";
-import { CALENDAR_MONTHS } from "@/lib/months";
+import { useT } from "@/lib/i18n/locale-context";
 import { passbookTotals, sortPassbookEntries } from "@/lib/passbook";
 import { formatInrExact } from "@/lib/utils";
 
 export default function ArchivePage() {
+  const t = useT();
   const [selectedId, setSelectedId] = useState(archivedLedgers[0]?.memberId ?? "");
   const selected = archivedLedgers.find((ledger) => ledger.memberId === selectedId) ?? archivedLedgers[0];
   const rows = useMemo(() => sortPassbookEntries(selected?.entries ?? []), [selected]);
@@ -19,22 +20,22 @@ export default function ArchivePage() {
   return (
     <div>
       <PageHeader
-        title="Archive & old data"
-        description="Historical ledgers that do not belong in the live passbook: closed member IDs after exit, transferred service, and pre-UAN PF accounts."
+        title={t("arch.title")}
+        description={t("arch.desc")}
         actions={
           <div className="flex flex-wrap gap-2">
-            <Link href="/member/passbook/lite" className="btn-ghost">Passbook Lite</Link>
-            <Link href="/member/passbook" className="btn-primary">Full passbook</Link>
+            <Link href="/member/passbook/lite" className="btn-ghost">{t("member.passbookLite")}</Link>
+            <Link href="/member/passbook" className="btn-primary">{t("lite.openFull")}</Link>
           </div>
         }
       />
-      <AlertBanner tone="info" title="Why this is separate" className="mb-6">
-        Live Passbook shows reconciled contributions for an active member ID. Archive keeps older employment so those rows do not clutter the current ledger, and so members can still retrieve pre-computerisation or pre-UAN history.
+      <AlertBanner tone="info" title={t("arch.why")} className="mb-6">
+        {t("arch.whyBody")}
       </AlertBanner>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(16rem,0.85fr)_minmax(0,1.15fr)]">
         <Surface>
-          <h2 className="font-semibold text-navy-950">Archived accounts</h2>
+          <h2 className="font-semibold text-navy-950">{t("arch.accounts")}</h2>
           <div className="mt-4 grid gap-3">
             {archivedLedgers.map((ledger) => (
               <button
@@ -45,7 +46,7 @@ export default function ArchivePage() {
                 className={`rounded-2xl border p-4 text-left ${selected?.memberId === ledger.memberId ? "border-navy-700 bg-navy-50" : "border-navy-100 hover:bg-navy-50"}`}
               >
                 <p className="text-xs font-semibold uppercase tracking-wider text-navy-600">
-                  {ledger.source === "legacy-pre-uan" ? "Pre-UAN legacy" : "Closed member ID"}
+                  {ledger.source === "legacy-pre-uan" ? t("arch.preUan") : t("arch.closed")}
                 </p>
                 <p className="mt-1 font-semibold">{ledger.establishmentName}</p>
                 <p className="mt-1 break-all font-mono text-xs text-navy-700">{ledger.memberId}</p>
@@ -65,17 +66,17 @@ export default function ArchivePage() {
                   <caption className="sr-only">Archived wage months for {selected.establishmentName}</caption>
                   <thead>
                     <tr className="border-b border-navy-100 text-xs uppercase tracking-wider text-navy-600">
-                      <th scope="col" className="py-2 pr-4">Wage month</th>
-                      <th scope="col" className="py-2 pr-4 text-right">Employee</th>
-                      <th scope="col" className="py-2 pr-4 text-right">Employer</th>
-                      <th scope="col" className="py-2 text-right">Pension</th>
+                      <th scope="col" className="py-2 pr-4">{t("pb.wageMonth")}</th>
+                      <th scope="col" className="py-2 pr-4 text-right">{t("lite.employee")}</th>
+                      <th scope="col" className="py-2 pr-4 text-right">{t("lite.employer")}</th>
+                      <th scope="col" className="py-2 text-right">{t("lite.pension")}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {rows.map((row) => (
                       <tr key={`${row.year}-${row.month}`} className="border-b border-navy-50">
                         <th scope="row" className="whitespace-nowrap py-2 pr-4 font-medium">
-                          {CALENDAR_MONTHS[row.month - 1].en} {row.year}
+                          {t(`months.m${row.month}`)} {row.year}
                         </th>
                         <td className="py-2 pr-4 text-right tabular-nums">{formatInrExact(row.employeeShare)}</td>
                         <td className="py-2 pr-4 text-right tabular-nums">{formatInrExact(row.employerShare)}</td>
@@ -85,7 +86,7 @@ export default function ArchivePage() {
                   </tbody>
                   <tfoot>
                     <tr className="font-semibold">
-                      <th scope="row" className="pt-3 pr-4">Total</th>
+                      <th scope="row" className="pt-3 pr-4">{t("pb.total")}</th>
                       <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.employeeShare)}</td>
                       <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.employerShare)}</td>
                       <td className="pt-3 text-right tabular-nums">{formatInrExact(totals.pensionShare)}</td>
@@ -94,7 +95,7 @@ export default function ArchivePage() {
                 </table>
               </div>
             ) : (
-              <div className="mt-5"><EmptyState title="No archived rows" body="This account has no stored wage months." /></div>
+              <div className="mt-5"><EmptyState title={t("arch.emptyTitle")} body={t("arch.emptyBody")} /></div>
             )}
           </Surface>
         ) : null}

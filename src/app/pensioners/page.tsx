@@ -2,19 +2,22 @@
 
 import { ContentPage } from "@/components/layout/content-page";
 import { AlertBanner } from "@/components/ui/alert";
-import { officialForPensioners, officialPensionerServices } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
+
+const serviceKeys = ["penS.s1", "penS.s2", "penS.s3", "penS.s4", "penS.s5"] as const;
 
 export default function PensionersPortalPage() {
+  const t = useT();
+
   return (
-    <ContentPage crumbs={[{ label: "Pensioners' Portal" }]} title="Pensioners' Portal">
-      <AlertBanner tone="success" title="Jeevan Pramaan through Facial Authentication Technology">
-        Dear Pensioner, now submit Digital Life Certificate (Jeevan Pramaan Patra) from the comfort of sitting at home.
-        Use jeevanpramaan.gov.in, UMANG, or your pension-disbursing bank.
+    <ContentPage crumbs={[{ label: t("nav.pensionersPortal") }]} title={t("nav.pensionersPortal")}>
+      <AlertBanner tone="success" title={t("pg.jeevanTitle")}>
+        {t("pg.jeevanBody")}
       </AlertBanner>
-      <p className="mt-6">{officialForPensioners}</p>
+      <p className="mt-6">{t("official.forPensioners")}</p>
       <ul>
-        {officialPensionerServices.map((item) => (
-          <li key={item}>{item}</li>
+        {serviceKeys.map((key) => (
+          <li key={key}>{t(key)}</li>
         ))}
       </ul>
     </ContentPage>

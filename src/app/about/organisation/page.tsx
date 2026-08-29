@@ -2,38 +2,38 @@
 
 import { ContentPage } from "@/components/layout/content-page";
 import { offices } from "@/lib/data/mock-member";
-import { officialDirectory, officialHierarchy } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
+
+const hier = [1, 2, 3, 4, 5, 6] as const;
+const dir = [1, 2, 3, 4, 5] as const;
 
 export default function OrganisationPage() {
+  const t = useT();
+
   return (
     <ContentPage
-      crumbs={[{ href: "/about", label: "About EPFO" }, { label: "Organisation" }]}
-      title="Organisation structure"
-      description="The Board is assisted by EPFO, with zonal, regional and district offices across the country."
+      crumbs={[{ href: "/about", label: t("nav.about") }, { label: t("nav.organisation") }]}
+      title={t("pg.orgTitle")}
+      description={t("pg.orgDesc")}
     >
-      <p>
-        Administratively, the organisation is divided into zones headed by an Additional Central Provident Fund
-        Commissioner. Each zone has Regional Offices headed by Regional Provident Fund Commissioners (RPFC-I / RPFC-II),
-        assisted by Assistant Provident Fund Commissioners. EPFO has about 20 zonal offices, 149 regional offices and
-        113 district offices, besides PDNASS (training), the National Data Centre and the Vigilance Wing.
-      </p>
-      <h2>Hierarchy</h2>
+      <p>{t("pg.orgLead")}</p>
+      <h2>{t("pg.hierarchy")}</h2>
       <ul>
-        {officialHierarchy.map(([role, note]) => (
-          <li key={role}>
-            <strong>{role}</strong> — {note}
+        {hier.map((i) => (
+          <li key={i}>
+            <strong>{t(`hier.r${i}`)}</strong> — {t(`hier.n${i}`)}
           </li>
         ))}
       </ul>
-      <h2>Key establishments</h2>
+      <h2>{t("pg.keyEst")}</h2>
       <ul>
-        {officialDirectory.map((item) => (
-          <li key={item.title}>
-            <strong>{item.title}</strong> — {item.body}
+        {dir.map((i) => (
+          <li key={i}>
+            <strong>{t(`dir.t${i}`)}</strong> — {t(`dir.b${i}`)}
           </li>
         ))}
       </ul>
-      <h2>Field offices (A–Z)</h2>
+      <h2>{t("pg.fieldOffices")}</h2>
       <ul className="grid gap-2 sm:grid-cols-2">
         {offices.map((office) => (
           <li key={office} className="rounded-xl bg-navy-50 px-3 py-2">

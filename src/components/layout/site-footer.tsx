@@ -48,15 +48,13 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-xl font-semibold">EPFO</p>
           <p className="mt-3 text-sm leading-relaxed text-white/70">{t("brand.ministry")}</p>
-          <p className="mt-4 text-sm leading-relaxed text-white/80">
-            {officialHeadOffice.lines.slice(2).join(", ")}
-          </p>
+          <p className="mt-4 text-sm leading-relaxed text-white/80">{t("office.address")}</p>
           <p className="mt-4 text-sm text-white/80">
             {t("footer.helpline")} <span className="font-semibold text-white">{officialHeadOffice.helpline}</span>
             <br />
             {t("footer.helplineHours")}
             <br />
-            {officialHeadOffice.sms}
+            {t("office.sms")}
           </p>
         </div>
         {columns.map((col) => (
@@ -78,7 +76,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-7xl flex-wrap gap-x-4 gap-y-2 px-4 py-4 text-xs text-white/55 sm:px-6">
           {officialRelatedLinks.slice(0, 6).map((link) => (
             <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="hover:text-white">
-              {link.label}
+              {t(link.labelKey)}
             </a>
           ))}
         </div>

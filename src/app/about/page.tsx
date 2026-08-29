@@ -1,37 +1,46 @@
 "use client";
 
 import { ContentPage } from "@/components/layout/content-page";
-import { officialAbout, officialMission, officialSchemes, officialVision } from "@/lib/data/official";
+import { useT } from "@/lib/i18n/locale-context";
+
+const visionKeys = ["official.vision1", "official.vision2", "official.vision3", "official.vision4", "official.vision5", "official.vision6"] as const;
+const schemeKeys = [
+  ["official.schemeEpf", "official.schemeEpfBody"],
+  ["official.schemeEps", "official.schemeEpsBody"],
+  ["official.schemeEdli", "official.schemeEdliBody"],
+] as const;
 
 export default function AboutPage() {
+  const t = useT();
+
   return (
     <ContentPage
-      crumbs={[{ label: "About EPFO" }]}
-      title="About the Employees' Provident Fund Organisation"
-      description="Ministry of Labour & Employment, Government of India."
+      crumbs={[{ label: t("nav.about") }]}
+      title={t("pg.aboutTitle")}
+      description={t("brand.ministry")}
     >
-      <p>{officialAbout.lead}</p>
-      <p>{officialAbout.history}</p>
-      <p>{officialAbout.cbt}</p>
-      <p>{officialAbout.schemesIntro}</p>
-      <p>{officialAbout.training}</p>
+      <p>{t("official.aboutLead")}</p>
+      <p>{t("official.aboutHistory")}</p>
+      <p>{t("official.aboutCbt")}</p>
+      <p>{t("official.schemesIntro")}</p>
+      <p>{t("official.training")}</p>
 
-      <h2>Our Mission</h2>
-      <p>{officialMission}</p>
+      <h2>{t("home.mission")}</h2>
+      <p>{t("official.mission")}</p>
 
-      <h2>Our Vision</h2>
-      <p>Employees&apos; Provident Fund Organisation has a Vision to reposition itself as a World Class Social Security Organisation providing world class service to:</p>
+      <h2>{t("home.vision")}</h2>
+      <p>{t("home.visionIntro")}</p>
       <ul>
-        {officialVision.map((item) => (
-          <li key={item}>{item}</li>
+        {visionKeys.map((key) => (
+          <li key={key}>{t(key)}</li>
         ))}
       </ul>
 
-      <h2>EPFO Schemes</h2>
-      {officialSchemes.map((scheme) => (
-        <div key={scheme.name}>
-          <h2>{scheme.name}</h2>
-          <p>{scheme.body}</p>
+      <h2>{t("home.schemes")}</h2>
+      {schemeKeys.map(([nameKey, bodyKey]) => (
+        <div key={nameKey}>
+          <h2>{t(nameKey)}</h2>
+          <p>{t(bodyKey)}</p>
         </div>
       ))}
     </ContentPage>
