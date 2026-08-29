@@ -6,9 +6,9 @@ import { AlertBanner } from "@/components/ui/alert";
 import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useT } from "@/lib/i18n/locale-context";
+import { localizeSeed } from "@/lib/i18n/seed-text";
 import type { FamilyMember, NominationRecord, Nominee, WorkflowEvent } from "@/types";
 
-const steps = ["Profile check", "Family details", "EPF & EPS nominees", "Review & e-sign", "Acknowledgement"];
 const EPS_FAMILY_RELATIONS = ["wife", "husband", "spouse", "son", "daughter", "child"];
 
 const blankFamily = (): FamilyMember => ({
@@ -66,6 +66,37 @@ export default function NominationPage() {
   const [errors, setErrors] = useState<string[]>([]);
   const errorRef = useRef<HTMLDivElement>(null);
   const hydratedRef = useRef(Boolean(session));
+  const steps = [
+    t("screens.nomination.steps.profile"),
+    t("screens.nomination.steps.family"),
+    t("screens.nomination.steps.nominees"),
+    t("screens.nomination.steps.review"),
+    t("screens.nomination.steps.acknowledgement"),
+  ];
+  const eventCode = (title: string, description: string) => {
+    if (title === "Family declaration saved") {
+      return description === "Member declared that they have no family." ? "noFamilySaved" : "familySaved";
+    }
+    return ({
+      "Draft saved": "draftSaved",
+      "Profile confirmed": "profileConfirmed",
+      "Nomination ready for e-sign": "readyForEsign",
+      "Aadhaar e-sign completed": "esignCompleted",
+      "Nomination update started": "updateStarted",
+    }[title] ?? title);
+  };
+  const eventCopy = (title: string, description: string) => {
+    const code = eventCode(title, description);
+    const titleKey = `screens.nomination.events.${code}.title`;
+    const descriptionKey = `screens.nomination.events.${code}.description`;
+    const translatedTitle = t(titleKey);
+    const acknowledgementNumber = description.match(/ACK-[A-Z0-9-]+/)?.[0] ?? description;
+    const translatedDescription = t(descriptionKey, { number: code === "esignCompleted" ? acknowledgementNumber : "" });
+    return {
+      title: translatedTitle === titleKey ? title : translatedTitle,
+      description: translatedDescription === descriptionKey ? description : translatedDescription,
+    };
+  };
 
   useEffect(() => {
     if (!session || hydratedRef.current) return;
@@ -106,8 +137,8 @@ export default function NominationPage() {
   const persist = (
     next: NominationRecord,
     nextStep: number,
-    eventTitle = "Draft saved",
-    eventDescription = "Nomination details were saved for later.",
+    eventTitle = "draftSaved",
+    eventDescription = "draftSaved",
   ) => {
     const date = displayDate();
     const event: WorkflowEvent = {
@@ -135,40 +166,40 @@ export default function NominationPage() {
 
   const validateProfile = () => {
     const nextErrors: string[] = [];
-    if (!profileComplete) nextErrors.push("Complete and verify your name, date of birth, mobile and Aadhaar in Profile first.");
-    if (!profileAccepted) nextErrors.push("Confirm that the profile details shown are correct.");
+    if (!profileComplete) nextErrors.push(t("screens.nomination.errors.completeProfile"));
+    if (!profileAccepted) nextErrors.push(t("screens.nomination.errors.confirmProfile"));
     if (nextErrors.length) return showErrors(nextErrors);
     setErrors([]);
-    persist(draft, 1, "Profile confirmed", "Member profile and Aadhaar verification were confirmed.");
+    persist(draft, 1, "profileConfirmed", "profileConfirmed");
     setStep(1);
   };
 
   const validateFamily = () => {
     const nextErrors: string[] = [];
-    if (draft.hasFamily === null) nextErrors.push("Declare whether you currently have a family.");
-    if (draft.hasFamily && draft.family.length === 0) nextErrors.push("Add at least one family member.");
+    if (draft.hasFamily === null) nextErrors.push(t("screens.nomination.errors.declareFamily"));
+    if (draft.hasFamily && draft.family.length === 0) nextErrors.push(t("screens.nomination.errors.addFamilyMember"));
     if (nextErrors.length) return showErrors(nextErrors);
     setErrors([]);
-    persist(draft, 2, "Family declaration saved", draft.hasFamily ? "Family member details were saved." : "Member declared that they have no family.");
+    persist(draft, 2, draft.hasFamily ? "familySaved" : "noFamilySaved", draft.hasFamily ? "familySaved" : "noFamilySaved");
     setStep(2);
   };
 
   const nomineeErrors = () => {
     const nextErrors: string[] = [];
-    if (!draft.nominees.length) nextErrors.push("Add at least one EPF nominee.");
-    if (total !== 100) nextErrors.push(`EPF nominee shares must total exactly 100%. Current total: ${total}%.`);
+    if (!draft.nominees.length) nextErrors.push(t("screens.nomination.errors.addNominee"));
+    if (total !== 100) nextErrors.push(t("screens.nomination.errors.shareTotal", { total }));
     draft.nominees.forEach((nominee) => {
-      if (!nominee.name || !nominee.relation || !nominee.dob) nextErrors.push(`Complete all details for ${nominee.name || "an EPF nominee"}.`);
-      if (!/^\d{4}$/.test(nominee.aadhaarLastFour ?? "")) nextErrors.push(`Enter exactly four Aadhaar digits for ${nominee.name || "each nominee"}.`);
+      if (!nominee.name || !nominee.relation || !nominee.dob) nextErrors.push(t("screens.nomination.errors.completeNominee", { name: nominee.name || t("screens.nomination.anEpfNominee") }));
+      if (!/^\d{4}$/.test(nominee.aadhaarLastFour ?? "")) nextErrors.push(t("screens.nomination.errors.aadhaarFourFor", { name: nominee.name || t("screens.nomination.eachNominee") }));
       if (draft.hasFamily && (!nominee.familyMemberId || !draft.family.some((member) => member.id === nominee.familyMemberId))) {
-        nextErrors.push(`${nominee.name || "Each nominee"} must be selected from the declared family.`);
+        nextErrors.push(t("screens.nomination.errors.mustBeFamily", { name: nominee.name || t("screens.nomination.eachNominee") }));
       }
       if (isMinor(nominee.dob) && (!nominee.guardianName || !nominee.guardianRelation || !nominee.guardianAddress)) {
-        nextErrors.push(`Add guardian name, relationship and address for minor nominee ${nominee.name || ""}.`);
+        nextErrors.push(t("screens.nomination.errors.guardianForMinor", { name: nominee.name }));
       }
     });
-    if (epsFamily.length === 0 && !draft.epsNomineeId) nextErrors.push("Select one EPS nominee because no eligible EPS spouse or child is listed.");
-    if (draft.epsNomineeId && !draft.nominees.some((nominee) => nominee.id === draft.epsNomineeId)) nextErrors.push("Select a valid EPS nominee.");
+    if (epsFamily.length === 0 && !draft.epsNomineeId) nextErrors.push(t("screens.nomination.errors.selectEpsNominee"));
+    if (draft.epsNomineeId && !draft.nominees.some((nominee) => nominee.id === draft.epsNomineeId)) nextErrors.push(t("screens.nomination.errors.validEpsNominee"));
     return [...new Set(nextErrors)];
   };
 
@@ -176,14 +207,14 @@ export default function NominationPage() {
     const nextErrors = nomineeErrors();
     if (nextErrors.length) return showErrors(nextErrors);
     setErrors([]);
-    persist({ ...draft, status: "pending-esign" }, 3, "Nomination ready for e-sign", "EPF allocation and EPS information passed validation.");
+    persist({ ...draft, status: "pending-esign" }, 3, "readyForEsign", "readyForEsign");
     setStep(3);
   };
 
   const saveFamilyMember = () => {
     if (!familyForm) return;
     if (!familyForm.name.trim() || !familyForm.relation.trim() || !familyForm.dob) {
-      setFormError("Enter the family member's name, relationship and date of birth.");
+      setFormError(t("screens.nomination.errors.familyFields"));
       return;
     }
     const family = draft.family.some((member) => member.id === familyForm.id)
@@ -219,19 +250,19 @@ export default function NominationPage() {
   const saveNomineeMember = () => {
     if (!nomineeForm) return;
     if (!nomineeForm.name.trim() || !nomineeForm.relation.trim() || !nomineeForm.dob) {
-      setFormError("Enter the nominee's name, relationship and date of birth.");
+      setFormError(t("screens.nomination.errors.nomineeFields"));
       return;
     }
     if (!/^\d{4}$/.test(nomineeForm.aadhaarLastFour ?? "")) {
-      setFormError("Aadhaar last four must contain exactly four digits.");
+      setFormError(t("screens.nomination.errors.aadhaarFour"));
       return;
     }
     if (nomineeForm.share <= 0 || nomineeForm.share > 100) {
-      setFormError("Share must be more than 0 and no more than 100.");
+      setFormError(t("screens.nomination.errors.shareRange"));
       return;
     }
     if (isMinor(nomineeForm.dob) && (!nomineeForm.guardianName?.trim() || !nomineeForm.guardianRelation?.trim() || !nomineeForm.guardianAddress?.trim())) {
-      setFormError("Enter the minor nominee's guardian name, relationship and address.");
+      setFormError(t("screens.nomination.errors.guardianFields"));
       return;
     }
     const nominees = draft.nominees.some((nominee) => nominee.id === nomineeForm.id)
@@ -252,7 +283,7 @@ export default function NominationPage() {
 
   const esign = () => {
     const nextErrors = nomineeErrors();
-    if (!draft.declarationAccepted) nextErrors.push("Accept the declaration before verifying the OTP.");
+    if (!draft.declarationAccepted) nextErrors.push(t("screens.nomination.errors.acceptDeclaration"));
     if (nextErrors.length) return showErrors(nextErrors);
     const stamp = Date.now();
     const date = displayDate();
@@ -265,7 +296,7 @@ export default function NominationPage() {
       acknowledgementNumber,
       draftStep: 4,
     };
-    persist(signed, 4, "Aadhaar e-sign completed", `${acknowledgementNumber} was registered successfully.`);
+    persist(signed, 4, "esignCompleted", acknowledgementNumber);
     setStep(4);
   };
 
@@ -279,67 +310,67 @@ export default function NominationPage() {
       draftStep: 0,
     };
     setProfileAccepted(false);
-    persist(next, 0, "Nomination update started", "A new editable draft was created from the last e-signed nomination.");
+    persist(next, 0, "updateStarted", "updateStarted");
     setStep(0);
   };
 
   return (
     <div>
-      <Breadcrumbs items={[{ href: "/member/online-services", label: "Online Services" }, { label: "e-Nomination" }]} />
+      <Breadcrumbs items={[{ href: "/member/online-services", label: t("member.onlineServices") }, { label: t("member.pages.nominationTitle") }]} />
       <PageHeader
         title={t("member.pages.nominationTitle")}
-        description="Declare family details, allocate EPF benefits and complete Aadhaar e-sign in a guided mock flow."
+        description={t("screens.nomination.description")}
       />
-      <AlertBanner tone="info" title="Who can be nominated?" className="mb-6">
-        If you have a family under the EPF Scheme, EPF nominees must be chosen from that family. EPS family means an eligible spouse and children; an EPS nominee is recorded only when no such EPS family is listed. A fresh nomination is required when a member who declared no family later acquires one.
+      <AlertBanner tone="info" title={t("screens.nomination.whoCanBeNominated")} className="mb-6">
+        {t("screens.nomination.whoCanBeNominatedBody")}
       </AlertBanner>
       <StepIndicator steps={steps} current={step} />
 
       {errors.length ? (
         <div ref={errorRef} tabIndex={-1} role="alert" aria-labelledby="nomination-errors" className="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 outline-none focus:ring-2 focus:ring-rose-500">
-          <h2 id="nomination-errors" className="font-semibold">Please fix the following</h2>
+          <h2 id="nomination-errors" className="font-semibold">{t("screens.nomination.fixFollowing")}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">{errors.map((error) => <li key={error}>{error}</li>)}</ul>
         </div>
       ) : null}
 
       {step < 4 ? (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-navy-100 bg-white px-4 py-3 text-sm">
-          <p className="text-navy-700">Status: <StatusBadge status={draft.status} /> {draft.lastUpdated ? ` · Last saved ${draft.lastUpdated}` : ""}</p>
-          <button type="button" className="btn-ghost" onClick={saveDraft}>Save draft</button>
+          <p className="text-navy-700">{t("screens.nomination.status")} <StatusBadge status={draft.status} /> {draft.lastUpdated ? ` · ${t("screens.nomination.lastSaved", { date: draft.lastUpdated })}` : ""}</p>
+          <button type="button" className="btn-ghost" onClick={saveDraft}>{t("screens.common.saveDraft")}</button>
         </div>
       ) : null}
 
       {step === 0 ? (
         <Surface>
-          <h2 className="font-display text-xl font-semibold text-navy-950">Check your profile</h2>
-          <p className="mt-2 text-sm text-navy-700">Your profile must have a verified Aadhaar before an e-Nomination can be signed.</p>
+          <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.nomination.checkProfile")}</h2>
+          <p className="mt-2 text-sm text-navy-700">{t("screens.nomination.checkProfileBody")}</p>
           <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">Name</dt><dd className="mt-1 font-semibold">{session.profile.name}</dd></div>
-            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">Date of birth</dt><dd className="mt-1 font-semibold">{session.profile.dateOfBirth}</dd></div>
-            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">Mobile</dt><dd className="mt-1 font-semibold">{session.profile.mobile}</dd></div>
-            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">Aadhaar</dt><dd className="mt-1 font-semibold">{session.profile.aadhaar} · {session.kyc.aadhaar}</dd></div>
+            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">{t("screens.common.name")}</dt><dd className="mt-1 font-semibold">{session.profile.name}</dd></div>
+            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">{t("screens.common.dob")}</dt><dd className="mt-1 font-semibold">{session.profile.dateOfBirth}</dd></div>
+            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">{t("screens.nomination.mobile")}</dt><dd className="mt-1 font-semibold">{session.profile.mobile}</dd></div>
+            <div className="rounded-2xl bg-navy-50 p-4"><dt className="text-xs text-navy-600">{t("screens.nomination.aadhaar")}</dt><dd className="mt-1 font-semibold">{session.profile.aadhaar} · {t(`screens.kyc.${session.kyc.aadhaar}`)}</dd></div>
           </dl>
-          <AlertBanner tone={profileComplete ? "success" : "warning"} title={profileComplete ? "Profile is eligible" : "Profile action required"} className="mt-5">
-            {profileComplete ? "Required profile details and Aadhaar verification are available." : "Update your profile and Aadhaar KYC before continuing."}
+          <AlertBanner tone={profileComplete ? "success" : "warning"} title={profileComplete ? t("screens.nomination.profileEligible") : t("screens.nomination.profileActionRequired")} className="mt-5">
+            {profileComplete ? t("screens.nomination.profileEligibleBody") : t("screens.nomination.profileActionBody")}
           </AlertBanner>
           <label className="mt-5 flex items-start gap-3 rounded-2xl border border-navy-100 p-4 text-sm">
             <input type="checkbox" className="mt-1" checked={profileAccepted} onChange={(event) => setProfileAccepted(event.target.checked)} />
-            <span>I confirm that my name, date of birth, mobile number and Aadhaar details shown above are correct.</span>
+            <span>{t("screens.nomination.profileDeclaration")}</span>
           </label>
-          <button type="button" className="btn-primary mt-6" onClick={validateProfile}>Continue to family details</button>
+          <button type="button" className="btn-primary mt-6" onClick={validateProfile}>{t("screens.nomination.continueFamily")}</button>
         </Surface>
       ) : null}
 
       {step === 1 ? (
         <Surface>
-          <h2 className="font-display text-xl font-semibold text-navy-950">Family declaration</h2>
+          <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.nomination.familyDeclaration")}</h2>
           <fieldset className="mt-5">
-            <legend className="label">Do you currently have a family?</legend>
+            <legend className="label">{t("screens.nomination.haveFamily")}</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               {[true, false].map((value) => (
                 <label key={String(value)} className="flex cursor-pointer items-start gap-3 rounded-2xl border border-navy-100 p-4">
                   <input type="radio" name="has-family" className="mt-1" checked={draft.hasFamily === value} onChange={() => setDraft({ ...draft, hasFamily: value })} />
-                  <span><strong>{value ? "Yes, I have a family" : "No, I do not have a family"}</strong><span className="mt-1 block text-sm text-navy-600">{value ? "EPF nominees must be selected from the family members added below." : "You may nominate another person, but must file a fresh nomination if you later acquire a family."}</span></span>
+                  <span><strong>{value ? t("screens.nomination.yesFamily") : t("screens.nomination.noFamily")}</strong><span className="mt-1 block text-sm text-navy-600">{value ? t("screens.nomination.yesFamilyBody") : t("screens.nomination.noFamilyBody")}</span></span>
                 </label>
               ))}
             </div>
@@ -347,31 +378,31 @@ export default function NominationPage() {
 
           {draft.hasFamily ? (
             <div className="mt-6">
-              <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-semibold text-navy-950">Family members</h3><button type="button" className="btn-ghost" onClick={() => { setFamilyForm(blankFamily()); setFormError(""); }}>Add family member</button></div>
+              <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="font-semibold text-navy-950">{t("screens.nomination.familyMembers")}</h3><button type="button" className="btn-ghost" onClick={() => { setFamilyForm(blankFamily()); setFormError(""); }}>{t("screens.nomination.addFamilyMember")}</button></div>
               <div className="mt-3 grid gap-3 md:grid-cols-2">
                 {draft.family.map((member) => (
                   <article key={member.id} className="rounded-2xl border border-navy-100 p-4">
-                    <h4 className="font-semibold">{member.name}</h4><p className="mt-1 text-sm text-navy-700">{member.relation} · DOB {member.dob} · {member.dependent ? "Dependent" : "Not dependent"}</p>
-                    <div className="mt-3 flex gap-2"><button type="button" className="btn-ghost" onClick={() => { setFamilyForm({ ...member }); setFormError(""); }}>Edit</button><button type="button" className="text-sm font-semibold text-rose-700" onClick={() => removeFamilyMember(member.id)}>Remove</button></div>
+                    <h4 className="font-semibold">{member.name}</h4><p className="mt-1 text-sm text-navy-700">{t("screens.nomination.familyMemberSummary", { relation: localizeSeed(t, member.relation), dob: member.dob, dependency: member.dependent ? t("screens.nomination.dependent") : t("screens.nomination.notDependent") })}</p>
+                    <div className="mt-3 flex gap-2"><button type="button" className="btn-ghost" onClick={() => { setFamilyForm({ ...member }); setFormError(""); }}>{t("screens.common.edit")}</button><button type="button" className="text-sm font-semibold text-rose-700" onClick={() => removeFamilyMember(member.id)}>{t("screens.common.remove")}</button></div>
                   </article>
                 ))}
               </div>
               {familyForm ? (
                 <div className="mt-4 rounded-2xl border border-navy-200 bg-navy-50 p-4">
-                  <h3 className="font-semibold">{draft.family.some((member) => member.id === familyForm.id) ? "Edit" : "Add"} family member</h3>
+                  <h3 className="font-semibold">{draft.family.some((member) => member.id === familyForm.id) ? t("screens.nomination.editFamilyMember") : t("screens.nomination.addFamilyMember")}</h3>
                   <div className="mt-4 grid gap-4 md:grid-cols-3">
-                    <label><span className="label">Full name</span><input className="input" value={familyForm.name} onChange={(event) => setFamilyForm({ ...familyForm, name: event.target.value })} /></label>
-                    <label><span className="label">Relationship</span><input className="input" value={familyForm.relation} onChange={(event) => setFamilyForm({ ...familyForm, relation: event.target.value })} placeholder="e.g. Spouse, Daughter" /></label>
-                    <label><span className="label">Date of birth</span><input type="date" className="input" value={familyForm.dob} onChange={(event) => setFamilyForm({ ...familyForm, dob: event.target.value })} /></label>
+                    <label><span className="label">{t("screens.nomination.fullName")}</span><input className="input" value={familyForm.name} onChange={(event) => setFamilyForm({ ...familyForm, name: event.target.value })} /></label>
+                    <label><span className="label">{t("screens.common.relation")}</span><input className="input" value={familyForm.relation} onChange={(event) => setFamilyForm({ ...familyForm, relation: event.target.value })} placeholder={t("screens.nomination.relationPlaceholder")} /></label>
+                    <label><span className="label">{t("screens.common.dob")}</span><input type="date" className="input" value={familyForm.dob} onChange={(event) => setFamilyForm({ ...familyForm, dob: event.target.value })} /></label>
                   </div>
-                  <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={familyForm.dependent} onChange={(event) => setFamilyForm({ ...familyForm, dependent: event.target.checked })} />Financially dependent on me</label>
+                  <label className="mt-4 flex items-center gap-2 text-sm"><input type="checkbox" checked={familyForm.dependent} onChange={(event) => setFamilyForm({ ...familyForm, dependent: event.target.checked })} />{t("screens.nomination.financiallyDependent")}</label>
                   {formError ? <p role="alert" className="mt-3 text-sm text-rose-700">{formError}</p> : null}
-                  <div className="mt-4 flex gap-2"><button type="button" className="btn-primary" onClick={saveFamilyMember}>Save member</button><button type="button" className="btn-ghost" onClick={() => { setFamilyForm(null); setFormError(""); }}>Cancel</button></div>
+                  <div className="mt-4 flex gap-2"><button type="button" className="btn-primary" onClick={saveFamilyMember}>{t("screens.nomination.saveMember")}</button><button type="button" className="btn-ghost" onClick={() => { setFamilyForm(null); setFormError(""); }}>{t("common.cancel")}</button></div>
                 </div>
               ) : null}
             </div>
           ) : null}
-          <div className="mt-6 flex flex-wrap gap-2"><button type="button" className="btn-ghost" onClick={() => setStep(0)}>Back</button><button type="button" className="btn-primary" onClick={validateFamily}>Continue to nominees</button></div>
+          <div className="mt-6 flex flex-wrap gap-2"><button type="button" className="btn-ghost" onClick={() => setStep(0)}>{t("screens.common.back")}</button><button type="button" className="btn-primary" onClick={validateFamily}>{t("screens.nomination.continueNominees")}</button></div>
         </Surface>
       ) : null}
 
@@ -379,106 +410,106 @@ export default function NominationPage() {
         <div className="space-y-6">
           <Surface>
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div><h2 className="font-display text-xl font-semibold text-navy-950">EPF nominees and allocation</h2><p className="mt-1 text-sm text-navy-700">Allocate the full EPF benefit. Aadhaar is collected as last four digits only in this mock.</p></div>
-              <div className={`rounded-2xl px-4 py-2 text-center ${total === 100 ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}><span className="block text-xs font-semibold">Allocated</span><strong className="text-2xl">{total}%</strong></div>
+              <div><h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.nomination.epfNomineesTitle")}</h2><p className="mt-1 text-sm text-navy-700">{t("screens.nomination.epfNomineesBody")}</p></div>
+              <div className={`rounded-2xl px-4 py-2 text-center ${total === 100 ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}><span className="block text-xs font-semibold">{t("screens.nomination.allocated")}</span><strong className="text-2xl">{total}%</strong></div>
             </div>
             <div className="mt-5 grid gap-3 md:grid-cols-2">
               {draft.nominees.map((nominee) => (
                 <article key={nominee.id} className="rounded-2xl border border-navy-100 p-4">
-                  <div className="flex justify-between gap-3"><div><h3 className="font-semibold">{nominee.name}</h3><p className="mt-1 text-sm text-navy-700">{nominee.relation} · DOB {nominee.dob} · Aadhaar ending {nominee.aadhaarLastFour || "—"}</p></div><strong className="font-display text-2xl">{nominee.share}%</strong></div>
-                  {isMinor(nominee.dob) ? <p className="mt-2 text-xs text-navy-600">Minor · Guardian: {nominee.guardianName || "Required"}</p> : null}
-                  <div className="mt-3 flex gap-2"><button type="button" className="btn-ghost" onClick={() => { setNomineeForm({ ...nominee }); setFormError(""); }}>Edit</button><button type="button" className="text-sm font-semibold text-rose-700" onClick={() => removeNominee(nominee.id)}>Remove</button></div>
+                  <div className="flex justify-between gap-3"><div><h3 className="font-semibold">{nominee.name}</h3><p className="mt-1 text-sm text-navy-700">{t("screens.nomination.nomineeSummary", { relation: localizeSeed(t, nominee.relation), dob: nominee.dob, aadhaar: nominee.aadhaarLastFour || "—" })}</p></div><strong className="font-display text-2xl">{nominee.share}%</strong></div>
+                  {isMinor(nominee.dob) ? <p className="mt-2 text-xs text-navy-600">{t("screens.nomination.minorGuardian", { guardian: nominee.guardianName || t("screens.nomination.required") })}</p> : null}
+                  <div className="mt-3 flex gap-2"><button type="button" className="btn-ghost" onClick={() => { setNomineeForm({ ...nominee }); setFormError(""); }}>{t("screens.common.edit")}</button><button type="button" className="text-sm font-semibold text-rose-700" onClick={() => removeNominee(nominee.id)}>{t("screens.common.remove")}</button></div>
                 </article>
               ))}
             </div>
-            <button type="button" className="btn-ghost mt-4" onClick={() => { const nominee = blankNominee(); if (draft.hasFamily && draft.family[0]) { const member = draft.family[0]; Object.assign(nominee, { familyMemberId: member.id, name: member.name, relation: member.relation, dob: member.dob }); } setNomineeForm(nominee); setFormError(""); }}>Add EPF nominee</button>
+            <button type="button" className="btn-ghost mt-4" onClick={() => { const nominee = blankNominee(); if (draft.hasFamily && draft.family[0]) { const member = draft.family[0]; Object.assign(nominee, { familyMemberId: member.id, name: member.name, relation: member.relation, dob: member.dob }); } setNomineeForm(nominee); setFormError(""); }}>{t("screens.nomination.addEpfNominee")}</button>
 
             {nomineeForm ? (
               <div className="mt-4 rounded-2xl border border-navy-200 bg-navy-50 p-4">
-                <h3 className="font-semibold">{draft.nominees.some((nominee) => nominee.id === nomineeForm.id) ? "Edit" : "Add"} EPF nominee</h3>
+                <h3 className="font-semibold">{draft.nominees.some((nominee) => nominee.id === nomineeForm.id) ? t("screens.nomination.editEpfNominee") : t("screens.nomination.addEpfNominee")}</h3>
                 {draft.hasFamily ? (
-                  <label className="mt-4 block"><span className="label">Select declared family member</span><select className="input max-w-lg" value={nomineeForm.familyMemberId ?? ""} onChange={(event) => selectFamilyNominee(event.target.value)}><option value="">Select family member</option>{draft.family.map((member) => <option key={member.id} value={member.id}>{member.name} — {member.relation}</option>)}</select></label>
+                  <label className="mt-4 block"><span className="label">{t("screens.nomination.selectDeclaredFamily")}</span><select className="input max-w-lg" value={nomineeForm.familyMemberId ?? ""} onChange={(event) => selectFamilyNominee(event.target.value)}><option value="">{t("screens.nomination.selectFamilyMember")}</option>{draft.family.map((member) => <option key={member.id} value={member.id}>{member.name} — {localizeSeed(t, member.relation)}</option>)}</select></label>
                 ) : null}
                 <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  <label><span className="label">Nominee full name</span><input className="input" disabled={Boolean(draft.hasFamily)} value={nomineeForm.name} onChange={(event) => setNomineeForm({ ...nomineeForm, name: event.target.value })} /></label>
-                  <label><span className="label">Relationship</span><input className="input" disabled={Boolean(draft.hasFamily)} value={nomineeForm.relation} onChange={(event) => setNomineeForm({ ...nomineeForm, relation: event.target.value })} /></label>
-                  <label><span className="label">Date of birth</span><input type="date" className="input" disabled={Boolean(draft.hasFamily)} value={nomineeForm.dob} onChange={(event) => setNomineeForm({ ...nomineeForm, dob: event.target.value })} /></label>
-                  <label><span className="label">EPF share (%)</span><input type="number" min={1} max={100} className="input" value={nomineeForm.share || ""} onChange={(event) => setNomineeForm({ ...nomineeForm, share: Number(event.target.value) })} /></label>
-                  <label><span className="label">Aadhaar last four digits</span><input inputMode="numeric" maxLength={4} className="input" value={nomineeForm.aadhaarLastFour ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, aadhaarLastFour: event.target.value.replace(/\D/g, "").slice(0, 4) })} /></label>
+                  <label><span className="label">{t("screens.nomination.nomineeFullName")}</span><input className="input" disabled={Boolean(draft.hasFamily)} value={nomineeForm.name} onChange={(event) => setNomineeForm({ ...nomineeForm, name: event.target.value })} /></label>
+                  <label><span className="label">{t("screens.common.relation")}</span><input className="input" disabled={Boolean(draft.hasFamily)} value={nomineeForm.relation} onChange={(event) => setNomineeForm({ ...nomineeForm, relation: event.target.value })} /></label>
+                  <label><span className="label">{t("screens.common.dob")}</span><input type="date" className="input" disabled={Boolean(draft.hasFamily)} value={nomineeForm.dob} onChange={(event) => setNomineeForm({ ...nomineeForm, dob: event.target.value })} /></label>
+                  <label><span className="label">{t("screens.nomination.epfShare")}</span><input type="number" min={1} max={100} className="input" value={nomineeForm.share || ""} onChange={(event) => setNomineeForm({ ...nomineeForm, share: Number(event.target.value) })} /></label>
+                  <label><span className="label">{t("screens.nomination.aadhaarLastFour")}</span><input inputMode="numeric" maxLength={4} className="input" value={nomineeForm.aadhaarLastFour ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, aadhaarLastFour: event.target.value.replace(/\D/g, "").slice(0, 4) })} /></label>
                 </div>
                 {isMinor(nomineeForm.dob) ? (
                   <fieldset className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4">
-                    <legend className="px-1 font-semibold text-amber-950">Guardian details required for a minor</legend>
+                    <legend className="px-1 font-semibold text-amber-950">{t("screens.nomination.guardianRequired")}</legend>
                     <div className="mt-2 grid gap-4 md:grid-cols-3">
-                      <label><span className="label">Guardian full name</span><input className="input" value={nomineeForm.guardianName ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, guardianName: event.target.value })} /></label>
-                      <label><span className="label">Guardian relationship</span><input className="input" value={nomineeForm.guardianRelation ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, guardianRelation: event.target.value })} /></label>
-                      <label><span className="label">Guardian address</span><textarea className="input min-h-20" value={nomineeForm.guardianAddress ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, guardianAddress: event.target.value })} /></label>
+                      <label><span className="label">{t("screens.nomination.guardianFullName")}</span><input className="input" value={nomineeForm.guardianName ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, guardianName: event.target.value })} /></label>
+                      <label><span className="label">{t("screens.nomination.guardianRelationship")}</span><input className="input" value={nomineeForm.guardianRelation ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, guardianRelation: event.target.value })} /></label>
+                      <label><span className="label">{t("screens.nomination.guardianAddress")}</span><textarea className="input min-h-20" value={nomineeForm.guardianAddress ?? ""} onChange={(event) => setNomineeForm({ ...nomineeForm, guardianAddress: event.target.value })} /></label>
                     </div>
                   </fieldset>
                 ) : null}
                 {formError ? <p role="alert" className="mt-3 text-sm text-rose-700">{formError}</p> : null}
-                <div className="mt-4 flex gap-2"><button type="button" className="btn-primary" onClick={saveNomineeMember}>Save nominee</button><button type="button" className="btn-ghost" onClick={() => { setNomineeForm(null); setFormError(""); }}>Cancel</button></div>
+                <div className="mt-4 flex gap-2"><button type="button" className="btn-primary" onClick={saveNomineeMember}>{t("screens.nomination.saveNominee")}</button><button type="button" className="btn-ghost" onClick={() => { setNomineeForm(null); setFormError(""); }}>{t("common.cancel")}</button></div>
               </div>
             ) : null}
           </Surface>
 
           <Surface>
-            <h2 className="font-display text-xl font-semibold text-navy-950">EPS family / nominee information</h2>
+            <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.nomination.epsInformation")}</h2>
             {epsFamily.length ? (
-              <AlertBanner tone="success" title="Eligible EPS family is available" className="mt-4">
-                Pension benefits are payable under scheme rules to the eligible EPS family listed here: {epsFamily.map((member) => `${member.name} (${member.relation})`).join(", ")}. A separate EPS nominee is not recorded.
+              <AlertBanner tone="success" title={t("screens.nomination.eligibleEpsFamily")} className="mt-4">
+                {t("screens.nomination.eligibleEpsFamilyBody", { members: epsFamily.map((member) => `${member.name} (${localizeSeed(t, member.relation)})`).join(", ") })}
               </AlertBanner>
             ) : (
               <div className="mt-4">
-                <AlertBanner tone="warning" title="No eligible EPS spouse or child is listed">
-                  Select one person from your EPF nominees for EPS nomination. This does not change the EPF percentage allocation.
+                <AlertBanner tone="warning" title={t("screens.nomination.noEligibleEpsFamily")}>
+                  {t("screens.nomination.noEligibleEpsFamilyBody")}
                 </AlertBanner>
-                <label className="mt-4 block max-w-lg"><span className="label">EPS nominee</span><select className="input" value={draft.epsNomineeId ?? ""} onChange={(event) => setDraft({ ...draft, epsNomineeId: event.target.value || null })}><option value="">Select EPS nominee</option>{draft.nominees.map((nominee) => <option key={nominee.id} value={nominee.id}>{nominee.name} — {nominee.relation}</option>)}</select></label>
+                <label className="mt-4 block max-w-lg"><span className="label">{t("screens.nomination.epsNominee")}</span><select className="input" value={draft.epsNomineeId ?? ""} onChange={(event) => setDraft({ ...draft, epsNomineeId: event.target.value || null })}><option value="">{t("screens.nomination.selectEpsNominee")}</option>{draft.nominees.map((nominee) => <option key={nominee.id} value={nominee.id}>{nominee.name} — {localizeSeed(t, nominee.relation)}</option>)}</select></label>
               </div>
             )}
-            <div className="mt-6 flex flex-wrap gap-2"><button type="button" className="btn-ghost" onClick={() => setStep(1)}>Back</button><button type="button" className="btn-primary" onClick={validateNominees}>Review nomination</button></div>
+            <div className="mt-6 flex flex-wrap gap-2"><button type="button" className="btn-ghost" onClick={() => setStep(1)}>{t("screens.common.back")}</button><button type="button" className="btn-primary" onClick={validateNominees}>{t("screens.nomination.reviewNomination")}</button></div>
           </Surface>
         </div>
       ) : null}
 
       {step === 3 ? (
         <Surface>
-          <h2 className="font-display text-xl font-semibold text-navy-950">Review and Aadhaar e-sign</h2>
+          <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.nomination.reviewEsign")}</h2>
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
-            <section className="rounded-2xl bg-navy-50 p-4"><h3 className="font-semibold">Member</h3><p className="mt-2 text-sm">{session.profile.name} · UAN {session.uan}</p><p className="text-sm text-navy-700">{session.profile.aadhaar} · Aadhaar {session.kyc.aadhaar}</p></section>
-            <section className="rounded-2xl bg-navy-50 p-4"><h3 className="font-semibold">Family declaration</h3><p className="mt-2 text-sm">{draft.hasFamily ? `Yes · ${draft.family.length} member${draft.family.length === 1 ? "" : "s"} listed` : "No family declared"}</p><p className="text-sm text-navy-700">{epsFamily.length ? `${epsFamily.length} eligible EPS family member(s)` : `EPS nominee: ${draft.nominees.find((nominee) => nominee.id === draft.epsNomineeId)?.name}`}</p></section>
+            <section className="rounded-2xl bg-navy-50 p-4"><h3 className="font-semibold">{t("screens.nomination.member")}</h3><p className="mt-2 text-sm">{t("screens.nomination.memberUan", { name: session.profile.name, uan: session.uan })}</p><p className="text-sm text-navy-700">{t("screens.nomination.aadhaarStatus", { aadhaar: session.profile.aadhaar, status: t(`screens.kyc.${session.kyc.aadhaar}`) })}</p></section>
+            <section className="rounded-2xl bg-navy-50 p-4"><h3 className="font-semibold">{t("screens.nomination.familyDeclaration")}</h3><p className="mt-2 text-sm">{draft.hasFamily ? t("screens.nomination.familyListed", { count: draft.family.length }) : t("screens.nomination.noFamilyDeclared")}</p><p className="text-sm text-navy-700">{epsFamily.length ? t("screens.nomination.eligibleEpsCount", { count: epsFamily.length }) : t("screens.nomination.epsNomineeName", { name: draft.nominees.find((nominee) => nominee.id === draft.epsNomineeId)?.name ?? "" })}</p></section>
           </div>
           <section className="mt-4 rounded-2xl border border-navy-100 p-4">
-            <div className="flex items-center justify-between"><h3 className="font-semibold">EPF allocation</h3><strong className="text-emerald-700">{total}%</strong></div>
-            <ul className="mt-3 divide-y divide-navy-100">{draft.nominees.map((nominee) => <li key={nominee.id} className="flex justify-between gap-3 py-3 text-sm"><span><strong>{nominee.name}</strong><span className="block text-navy-600">{nominee.relation} · Aadhaar ending {nominee.aadhaarLastFour}{isMinor(nominee.dob) ? ` · Guardian ${nominee.guardianName}` : ""}</span></span><strong>{nominee.share}%</strong></li>)}</ul>
+            <div className="flex items-center justify-between"><h3 className="font-semibold">{t("screens.nomination.epfAllocation")}</h3><strong className="text-emerald-700">{total}%</strong></div>
+            <ul className="mt-3 divide-y divide-navy-100">{draft.nominees.map((nominee) => <li key={nominee.id} className="flex justify-between gap-3 py-3 text-sm"><span><strong>{nominee.name}</strong><span className="block text-navy-600">{isMinor(nominee.dob) ? t("screens.nomination.allocationMinorSummary", { relation: localizeSeed(t, nominee.relation), aadhaar: nominee.aadhaarLastFour ?? "", guardian: nominee.guardianName ?? "" }) : t("screens.nomination.allocationSummary", { relation: localizeSeed(t, nominee.relation), aadhaar: nominee.aadhaarLastFour ?? "" })}</span></span><strong>{nominee.share}%</strong></li>)}</ul>
           </section>
-          <label className="mt-5 flex items-start gap-3 rounded-2xl border border-navy-100 p-4 text-sm"><input type="checkbox" className="mt-1" checked={Boolean(draft.declarationAccepted)} onChange={(event) => setDraft({ ...draft, declarationAccepted: event.target.checked })} /><span>I declare that the family and nominee details are true, the EPF shares reflect my wishes, and I authorize Aadhaar OTP e-sign for this nomination.</span></label>
+          <label className="mt-5 flex items-start gap-3 rounded-2xl border border-navy-100 p-4 text-sm"><input type="checkbox" className="mt-1" checked={Boolean(draft.declarationAccepted)} onChange={(event) => setDraft({ ...draft, declarationAccepted: event.target.checked })} /><span>{t("screens.nomination.declaration")}</span></label>
           <div className="my-5"><MockOtp onVerified={esign} /></div>
-          <button type="button" className="btn-ghost" onClick={() => setStep(2)}>Back and edit</button>
+          <button type="button" className="btn-ghost" onClick={() => setStep(2)}>{t("screens.nomination.backAndEdit")}</button>
         </Surface>
       ) : null}
 
       {step === 4 && draft.status === "e-signed" ? (
         <Surface>
           <StatusBadge status={draft.status} />
-          <h2 className="mt-4 font-display text-2xl font-semibold text-navy-950">e-Nomination registered</h2>
-          <p className="mt-2 text-navy-700">Acknowledgement: <strong>{draft.acknowledgementNumber}</strong></p>
-          <p className="mt-1 text-sm text-navy-600">Aadhaar e-signed on {draft.esignedOn}. The latest signed nomination is now the source of truth for this member session.</p>
+          <h2 className="mt-4 font-display text-2xl font-semibold text-navy-950">{t("screens.nomination.registered")}</h2>
+          <p className="mt-2 text-navy-700">{t("screens.nomination.acknowledgement", { number: draft.acknowledgementNumber ?? "" })}</p>
+          <p className="mt-1 text-sm text-navy-600">{t("screens.nomination.registeredBody", { date: draft.esignedOn ?? "" })}</p>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            <div className="rounded-2xl bg-navy-50 p-4"><p className="text-xs text-navy-600">Family declaration</p><p className="mt-1 font-semibold">{draft.hasFamily ? `Yes · ${draft.family.length} listed` : "No family"}</p></div>
-            <div className="rounded-2xl bg-navy-50 p-4"><p className="text-xs text-navy-600">EPF nominees</p><p className="mt-1 font-semibold">{draft.nominees.length} · {total}% allocated</p></div>
-            <div className="rounded-2xl bg-navy-50 p-4"><p className="text-xs text-navy-600">EPS</p><p className="mt-1 font-semibold">{epsFamily.length ? `${epsFamily.length} family member(s)` : draft.nominees.find((nominee) => nominee.id === draft.epsNomineeId)?.name}</p></div>
+            <div className="rounded-2xl bg-navy-50 p-4"><p className="text-xs text-navy-600">{t("screens.nomination.familyDeclaration")}</p><p className="mt-1 font-semibold">{draft.hasFamily ? t("screens.nomination.yesListed", { count: draft.family.length }) : t("screens.nomination.noFamily")}</p></div>
+            <div className="rounded-2xl bg-navy-50 p-4"><p className="text-xs text-navy-600">{t("screens.nomination.epfNominees")}</p><p className="mt-1 font-semibold">{t("screens.nomination.nomineesAllocated", { count: draft.nominees.length, total })}</p></div>
+            <div className="rounded-2xl bg-navy-50 p-4"><p className="text-xs text-navy-600">EPS</p><p className="mt-1 font-semibold">{epsFamily.length ? t("screens.nomination.familyMemberCount", { count: epsFamily.length }) : draft.nominees.find((nominee) => nominee.id === draft.epsNomineeId)?.name}</p></div>
           </div>
-          <details className="mt-5 rounded-2xl border border-navy-100 p-4"><summary className="cursor-pointer font-semibold">View nomination history</summary><ol className="mt-4 space-y-3">{(draft.events ?? []).map((event) => <li key={event.id} className="border-l-2 border-navy-200 pl-3 text-sm"><strong>{event.title}</strong><span className="block text-navy-600">{event.date} · {event.description}</span></li>)}</ol></details>
-          <button type="button" className="btn-primary mt-6" onClick={startUpdate}>Start an update</button>
+          <details className="mt-5 rounded-2xl border border-navy-100 p-4"><summary className="cursor-pointer font-semibold">{t("screens.nomination.viewHistory")}</summary><ol className="mt-4 space-y-3">{(draft.events ?? []).map((event) => <li key={event.id} className="border-l-2 border-navy-200 pl-3 text-sm"><strong>{eventCopy(event.title, event.description).title}</strong><span className="block text-navy-600">{event.date} · {eventCopy(event.title, event.description).description}</span></li>)}</ol></details>
+          <button type="button" className="btn-primary mt-6" onClick={startUpdate}>{t("screens.nomination.startUpdate")}</button>
         </Surface>
       ) : null}
 
       {step === 4 && draft.status !== "e-signed" ? (
         <Surface>
-          <h2 className="font-display text-xl font-semibold">Acknowledgement is not available yet</h2>
-          <p className="mt-2 text-sm text-navy-700">Return to review and complete Aadhaar e-sign.</p>
-          <button type="button" className="btn-primary mt-5" onClick={() => setStep(3)}>Return to e-sign</button>
+          <h2 className="font-display text-xl font-semibold">{t("screens.nomination.noAcknowledgement")}</h2>
+          <p className="mt-2 text-sm text-navy-700">{t("screens.nomination.noAcknowledgementBody")}</p>
+          <button type="button" className="btn-primary mt-5" onClick={() => setStep(3)}>{t("screens.nomination.returnToEsign")}</button>
         </Surface>
       ) : null}
     </div>

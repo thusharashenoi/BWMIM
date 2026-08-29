@@ -2,8 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { Locale } from "@/types";
-import { dictionaries, isLocale, localeMeta } from "@/lib/i18n/dictionaries";
-import { en, type Dictionary } from "@/lib/i18n/en";
+import { dictionaries, en, isLocale, localeMeta, type Dictionary } from "@/lib/i18n/dictionaries";
 import { keepLatinDigits, resolvePath } from "@/lib/i18n/tree";
 
 const STORAGE_KEY = "epfo.locale";

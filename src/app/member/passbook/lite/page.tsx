@@ -20,12 +20,12 @@ export default function PassbookLitePage() {
         description={t("member.pages.passbookLiteDescription")}
         actions={
           <Link href="/member/passbook" className="btn-primary">
-            {t("lite.openFull")}
+            {t("screens.passbookLite.openFull")}
           </Link>
         }
       />
-      <AlertBanner tone="info" title={t("lite.diffTitle")} className="mb-6">
-        {t("lite.diffBody")}
+      <AlertBanner tone="info" title={t("screens.passbookLite.banner.title")} className="mb-6">
+        {t("screens.passbookLite.banner.body")}
       </AlertBanner>
       <PassbookLitePanel />
     </div>

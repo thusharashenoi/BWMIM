@@ -10,25 +10,25 @@ export default function KycPage() {
   if (!session) return null;
 
   const rows = [
-    { key: "aadhaar", label: t("prof.aadhaar"), value: session.profile.aadhaar, status: session.kyc.aadhaar },
-    { key: "pan", label: t("prof.pan"), value: session.profile.pan, status: session.kyc.pan },
-    { key: "bank", label: t("member.bank"), value: session.profile.accountNumber, status: session.kyc.bank },
-  ] as const;
+    [t("screens.profile.kyc.aadhaar"), session.profile.aadhaar, session.kyc.aadhaar],
+    [t("screens.profile.kyc.pan"), session.profile.pan, session.kyc.pan],
+    [t("screens.profile.kyc.bank"), session.profile.accountNumber, session.kyc.bank],
+  ];
 
   return (
     <div>
       <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("member.kyc") }]} />
-      <PageHeader title={t("member.kyc")} description={t("prof.kycDesc")} />
+      <PageHeader title={t("member.kyc")} description={t("screens.profile.kyc.description")} />
       <Surface>
         <div className="space-y-3">
-          {rows.map((row) => (
-            <div key={row.key} className="flex items-center justify-between rounded-2xl bg-navy-50 px-4 py-3">
+          {rows.map(([label, value, status]) => (
+            <div key={label} className="flex items-center justify-between rounded-2xl bg-navy-50 px-4 py-3">
               <div>
-                <p className="text-xs uppercase tracking-wider text-navy-600">{row.label}</p>
-                <p className="font-semibold">{row.value}</p>
+                <p className="text-xs uppercase tracking-wider text-navy-600">{label}</p>
+                <p className="font-semibold">{value}</p>
               </div>
               <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold capitalize text-emerald-800">
-                {t(`status.${row.status}`)}
+                {t(`screens.kyc.${status}`)}
               </span>
             </div>
           ))}

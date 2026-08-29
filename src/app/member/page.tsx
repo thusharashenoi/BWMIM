@@ -6,8 +6,13 @@ import { StatusBadge } from "@/components/member/workflow-primitives";
 import { PageHeader, Surface } from "@/components/ui/page-header";
 import { MemberIdSelect, useSelectedAccount } from "@/components/member/member-id-select";
 import { useAuth } from "@/lib/auth/auth-context";
-import { memberServices } from "@/lib/data/member-services";
+import {
+  memberServices,
+  serviceDescriptionKey,
+  serviceTitleKey,
+} from "@/lib/data/member-services";
 import { useT } from "@/lib/i18n/locale-context";
+import { localizeSeed } from "@/lib/i18n/seed-text";
 import { formatInr } from "@/lib/utils";
 import type { KycStatus, WorkflowStatus } from "@/types";
 
@@ -31,48 +36,43 @@ export default function MemberDashboardPage() {
   const pendingKyc = Object.entries(session.kyc).filter(([, status]) => status !== "verified");
   const pendingTasks = [
     ...pendingKyc.map(([name, status]) => ({
-      title: t("dash.kycPending", { name: name.toUpperCase(), status: t(`status.${status}`) }),
-      detail: t("dash.kycDetail"),
+      title: t("screens.dashboard.tasks.kycStatus", {
+        document: name.toUpperCase(),
+        status: t(`screens.kyc.${status}`),
+      }),
+      detail: t("screens.dashboard.tasks.reviewVerification"),
       href: "/member/profile/kyc",
     })),
     ...(session.nomination?.status !== "e-signed" ? [{
-      title: session.nomination?.status === "draft" ? t("dash.finishNom") : t("dash.completeNom"),
-      detail: session.nomination?.lastUpdated ? t("dash.nomDraft", { date: session.nomination.lastUpdated }) : t("dash.nomProtect"),
+      title: session.nomination?.status === "draft"
+        ? t("screens.dashboard.tasks.finishNomination")
+        : t("screens.dashboard.tasks.completeNomination"),
+      detail: session.nomination?.lastUpdated
+        ? t("screens.dashboard.tasks.draftUpdated", { date: session.nomination.lastUpdated })
+        : t("screens.dashboard.tasks.protectFamily"),
       href: "/member/nomination",
     }] : []),
     ...draftClaims.map((claim) => ({
-      title: t("dash.resumeClaim", { title: claim.title }),
-      detail: t("dash.draftSaved", { date: claim.lastUpdated }),
+      title: t("screens.dashboard.tasks.resumeClaim", { claim: localizeSeed(t, claim.title) }),
+      detail: t("screens.dashboard.tasks.draftSaved", { date: claim.lastUpdated }),
       href: claim.type === "form-13" ? "/member/transfer" : `/member/claims/${claim.type}`,
     })),
     ...actionClaims.map((claim) => ({
-      title: t("dash.actionOn", { id: claim.id }),
-      detail: claim.title,
+      title: t("screens.dashboard.tasks.actionRequired", { id: claim.id }),
+      detail: localizeSeed(t, claim.title),
       href: `/member/claims/track?claim=${claim.id}`,
     })),
     ...(eligibleTransfer ? [{
-      title: t("dash.transferPrev"),
-      detail: t("dash.transferDetail", { name: eligibleTransfer.establishmentName }),
+      title: t("screens.dashboard.tasks.transferService"),
+      detail: t("screens.dashboard.tasks.eligibleTransfer", { employer: eligibleTransfer.establishmentName }),
       href: "/member/transfer",
     }] : []),
   ];
   const activity = [
-    ...session.claims.map((item) => ({
-      id: `claim-${item.id}`,
-      title: item.type === "form-31" ? t("clm.advanceTitle") : item.title,
-      date: item.lastUpdated,
-      status: item.status,
-      href: `/member/claims/track?claim=${item.id}`,
-    })),
-    ...(session.grievances ?? []).map((item) => ({
-      id: `grievance-${item.id}`,
-      title: item.id === "grv-2026-004821" ? t("extra.grvSub1") : item.id === "grv-2026-001936" ? t("extra.grvSub2") : item.subject,
-      date: item.updatedOn,
-      status: item.status,
-      href: `/member/grievance?case=${encodeURIComponent(item.id)}`,
-    })),
-    ...(session.transfers ?? []).map((item) => ({ id: `transfer-${item.id}`, title: t("dash.transferTitle", { id: item.acknowledgementNumber }), date: item.lastUpdated, status: item.status, href: "/member/transfer" })),
-    ...(session.certificateSurrenders ?? []).map((item) => ({ id: `certificate-${item.id}`, title: t("dash.certSurrender", { id: item.acknowledgementNumber }), date: item.lastUpdated, status: item.status, href: "/member/scheme-certificate" })),
+    ...session.claims.map((item) => ({ id: `claim-${item.id}`, title: localizeSeed(t, item.title), date: item.lastUpdated, status: item.status, href: `/member/claims/track?claim=${item.id}` })),
+    ...(session.grievances ?? []).map((item) => ({ id: `grievance-${item.id}`, title: localizeSeed(t, item.subject), date: item.updatedOn, status: item.status, href: `/member/grievance?case=${encodeURIComponent(item.id)}` })),
+    ...(session.transfers ?? []).map((item) => ({ id: `transfer-${item.id}`, title: t("screens.dashboard.activity.transfer", { number: item.acknowledgementNumber }), date: item.lastUpdated, status: item.status, href: "/member/transfer" })),
+    ...(session.certificateSurrenders ?? []).map((item) => ({ id: `certificate-${item.id}`, title: t("screens.dashboard.activity.certificateSurrender", { number: item.acknowledgementNumber }), date: item.lastUpdated, status: item.status, href: "/member/scheme-certificate" })),
   ].sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 5);
   const notifications = (session.alerts ?? []).filter((alert) => !alert.read).slice(0, 3);
   const latestClaim = session.claims[0];
@@ -87,7 +87,7 @@ export default function MemberDashboardPage() {
   return (
     <div>
       <PageHeader
-        eyebrow={`UAN ${session.uan}`}
+        eyebrow={t("screens.dashboard.uan", { uan: session.uan })}
         title={t("member.pages.dashboardTitle", { name: session.name })}
         description={t("member.pages.dashboardDescription")}
         actions={
@@ -106,19 +106,22 @@ export default function MemberDashboardPage() {
           <div>
             <h2 className="font-display text-2xl font-semibold text-navy-950">{session.name}</h2>
             <p className="mt-1 text-sm text-navy-700">
-              {session.profile.gender} · {t("dash.dob", { date: new Date(`${session.profile.dateOfBirth}T00:00:00`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) })} · {t("dash.lastLogin", { time: session.lastLogin })}
+              {t("screens.dashboard.profileSummary", {
+                gender: t(`screens.profile.personal.${session.profile.gender.toLowerCase()}`),
+                dob: new Date(`${session.profile.dateOfBirth}T00:00:00`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+                lastLogin: session.lastLogin,
+              })}
             </p>
-            <ul className="mt-3 flex flex-wrap gap-2" aria-label="KYC status">
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label={t("screens.dashboard.kycStatus")}>
               {(Object.entries(session.kyc) as [string, KycStatus][]).map(([label, status]) => (
                 <li key={label} className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${kycTone[status]}`}>
-                  {label === "aadhaar" ? t("prof.aadhaar") : label === "pan" ? t("prof.pan") : label === "bank" ? t("member.bank") : label}{" "}
-                  {t(`status.${status}`)}
+                  {t("screens.dashboard.kycItem", { document: label, status: t(`screens.kyc.${status}`) })}
                 </li>
               ))}
             </ul>
           </div>
           <div className="rounded-2xl bg-navy-50 px-4 py-3">
-            <p className="text-xs uppercase tracking-wider text-navy-600">{t("dash.corpus")}</p>
+            <p className="text-xs uppercase tracking-wider text-navy-600">{t("screens.dashboard.selectedCorpus")}</p>
             <p className="font-display text-2xl font-semibold">{formatInr(total)}</p>
             <p className="mt-1 max-w-xs text-xs text-navy-600">{account.establishmentName}</p>
           </div>
@@ -129,7 +132,7 @@ export default function MemberDashboardPage() {
         <PassbookLitePanel compact />
         <Surface>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-semibold text-navy-950">{t("dash.pending")}</h2>
+            <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.common.pendingTasks")}</h2>
             <span className="rounded-full bg-navy-50 px-2.5 py-1 text-xs font-semibold">{pendingTasks.length}</span>
           </div>
           <div className="mt-4"><MemberIdSelect /></div>
@@ -145,18 +148,18 @@ export default function MemberDashboardPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-emerald-800">{t("dash.noPending")}</p>
+            <p className="mt-4 text-sm text-emerald-800">{t("screens.dashboard.tasks.none")}</p>
           )}
         </Surface>
       </div>
 
       <section className="mt-6" aria-labelledby="service-shortcuts">
-        <h2 id="service-shortcuts" className="font-display text-2xl font-semibold text-navy-950">{t("dash.shortcuts")}</h2>
+        <h2 id="service-shortcuts" className="font-display text-2xl font-semibold text-navy-950">{t("screens.dashboard.serviceShortcuts")}</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {shortcuts.map((service) => (
             <Link key={service.id} href={service.href} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:shadow-lift">
-              <strong>{t(service.titleKey)}</strong>
-              <span className="mt-1 block text-sm text-navy-600">{t(service.descriptionKey)}</span>
+              <strong>{t(serviceTitleKey(service.id))}</strong>
+              <span className="mt-1 block text-sm text-navy-600">{t(serviceDescriptionKey(service.id))}</span>
             </Link>
           ))}
         </div>
@@ -165,8 +168,8 @@ export default function MemberDashboardPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Surface>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-semibold text-navy-950">{t("dash.activity")}</h2>
-            <Link href="/member/online-services" className="text-sm font-semibold">{t("dash.allServices")}</Link>
+            <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.dashboard.activity.title")}</h2>
+            <Link href="/member/online-services" className="text-sm font-semibold">{t("screens.dashboard.activity.allServices")}</Link>
           </div>
           <ul className="mt-4 divide-y divide-navy-100">
             {activity.map((item) => (
@@ -174,7 +177,7 @@ export default function MemberDashboardPage() {
                 <Link href={item.href} className="flex items-start justify-between gap-3">
                   <span>
                     <strong className="block text-sm">{item.title}</strong>
-                    <span className="text-xs text-navy-600">{t("dash.updated", { date: item.date })}</span>
+                    <span className="text-xs text-navy-600">{t("screens.dashboard.activity.updated", { date: item.date })}</span>
                   </span>
                   <StatusBadge status={item.status} />
                 </Link>
@@ -184,43 +187,33 @@ export default function MemberDashboardPage() {
         </Surface>
         <Surface>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-display text-xl font-semibold text-navy-950">{t("dash.alerts")}</h2>
-            <Link href="/member/alerts" className="text-sm font-semibold">{t("dash.inbox")}</Link>
+            <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.dashboard.alerts.title")}</h2>
+            <Link href="/member/alerts" className="text-sm font-semibold">{t("screens.dashboard.alerts.openInbox")}</Link>
           </div>
           {notifications.length ? (
             <ul className="mt-4 grid gap-3">
               {notifications.map((alert) => (
                 <li key={alert.id}>
                   <Link href={alert.href ?? "/member/alerts"} className="block rounded-xl bg-navy-50 p-3">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-navy-600">
-                      {alert.category === "nomination" ? t("alrt.catNomination") : alert.category === "transfer" ? t("alrt.catTransfer") : alert.category} · {alert.priority}
-                    </span>
-                    <strong className="mt-1 block text-sm">
-                      {alert.id === "pa1" ? t("mock.alertNomTitle")
-                        : alert.id === "pa2" ? t("mock.alertTrTitle")
-                        : alert.id === "a1" ? t("mock.a1t")
-                        : alert.id === "a2" ? t("mock.a2t")
-                        : alert.id === "a3" ? t("mock.a3t")
-                        : alert.id === "a4" ? t("mock.a4t")
-                        : alert.title}
-                    </strong>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-navy-600">{t("screens.dashboard.alerts.categoryPriority", { category: t(`screens.alerts.categories.${alert.category}`), priority: t(`screens.alerts.priorities.${alert.priority}`) })}</span>
+                    <strong className="mt-1 block text-sm">{localizeSeed(t, alert.title)}</strong>
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-navy-600">{t("dash.caughtUp")}</p>
+            <p className="mt-4 text-sm text-navy-600">{t("screens.dashboard.alerts.caughtUp")}</p>
           )}
         </Surface>
       </div>
 
       <Surface className="mt-6">
-        <h2 className="font-display text-xl font-semibold text-navy-950">{t("dash.requests")}</h2>
+        <h2 className="font-display text-xl font-semibold text-navy-950">{t("screens.dashboard.requestStatus.title")}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <StatusSummary label={t("dash.latestClaim")} title={latestClaim?.id ?? t("dash.noClaims")} status={latestClaim?.status} href={latestClaim ? `/member/claims/track?claim=${latestClaim.id}` : "/member/claims"} />
-          <StatusSummary label={t("dash.openGrievance")} title={latestGrievance?.registrationNumber ?? t("dash.noGrievances")} status={latestGrievance?.status} href={latestGrievance ? `/member/grievance?case=${encodeURIComponent(latestGrievance.id)}` : "/member/grievance"} note={unresolvedGrievances.length ? t("dash.awaiting", { count: unresolvedGrievances.length }) : undefined} />
-          <StatusSummary label={t("dash.latestTransfer")} title={latestTransfer?.acknowledgementNumber ?? (eligibleTransfer ? t("dash.eligibleTransfer") : t("dash.noTransfer"))} status={latestTransfer?.status ?? (eligibleTransfer ? "action-required" : undefined)} href="/member/transfer" />
-          <StatusSummary label={t("member.pages.certificateTitle")} title={activeCertificate?.certificateNumber ?? t("dash.noCertificate")} status={activeCertificate?.status} href="/member/scheme-certificate" />
+          <StatusSummary label={t("screens.dashboard.requestStatus.latestClaim")} title={latestClaim?.id ?? t("screens.dashboard.requestStatus.noClaims")} status={latestClaim?.status} href={latestClaim ? `/member/claims/track?claim=${latestClaim.id}` : "/member/claims"} />
+          <StatusSummary label={t("screens.dashboard.requestStatus.openGrievance")} title={latestGrievance?.registrationNumber ?? t("screens.dashboard.requestStatus.noGrievances")} status={latestGrievance?.status} href={latestGrievance ? `/member/grievance?case=${encodeURIComponent(latestGrievance.id)}` : "/member/grievance"} note={unresolvedGrievances.length ? t("screens.dashboard.requestStatus.awaitingResolution", { count: unresolvedGrievances.length }) : undefined} />
+          <StatusSummary label={t("screens.dashboard.requestStatus.latestTransfer")} title={latestTransfer?.acknowledgementNumber ?? (eligibleTransfer ? t("screens.dashboard.requestStatus.eligible") : t("screens.dashboard.requestStatus.notNeeded"))} status={latestTransfer?.status ?? (eligibleTransfer ? "action-required" : undefined)} href="/member/transfer" />
+          <StatusSummary label={t("member.pages.certificateTitle")} title={activeCertificate?.certificateNumber ?? t("screens.dashboard.requestStatus.noCertificate")} status={activeCertificate?.status} href="/member/scheme-certificate" />
         </div>
       </Surface>
     </div>

@@ -21,7 +21,7 @@ export default function UanCardPage() {
         actions={
           <div className="no-print flex flex-wrap gap-2">
             <button type="button" className="btn-primary" onClick={() => window.print()}>
-              {t("prof.downloadPrint")}
+              {t("screens.passbook.actions.downloadPrint")}
             </button>
             <Link href="/member/profile" className="btn-ghost">
               {t("member.manageProfile")}
@@ -29,8 +29,8 @@ export default function UanCardPage() {
           </div>
         }
       />
-      <AlertBanner tone="info" title={t("prof.prototypeCard")} className="no-print mb-6">
-        {t("prof.prototypeBody")}
+      <AlertBanner tone="info" title={t("screens.profile.uanCard.bannerTitle")} className="no-print mb-6">
+        {t("screens.profile.uanCard.bannerBody")}
       </AlertBanner>
       <UanCard />
     </div>

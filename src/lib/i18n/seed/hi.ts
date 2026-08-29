@@ -1,0 +1,71 @@
+import type { SeedDictionary } from "@/lib/i18n/seed/en";
+
+export const seedHi: SeedDictionary = {
+  "remark-annual-interest": "वार्षिक ब्याज जमा",
+  "remark-monthly-contribution": "मासिक अंशदान",
+  "archive-closed-member-id":
+    "सेवा समाप्ति तिथि के बाद का पिछला रोज़गार। इसे यहाँ रखा गया है ताकि चालू पासबुक वर्तमान सेवा पर केंद्रित रहे।",
+  "archive-legacy-pre-uan":
+    "यूएएन से पहले का पुराना पीएफ खाता। ये वेतन माह चालू सदस्य पासबुक में पोस्ट नहीं किए गए हैं।",
+  "gender-female": "महिला",
+  "gender-male": "पुरुष",
+  "gender-transgender": "ट्रांसजेंडर",
+  "relation-father": "पिता",
+  "relation-mother": "माता",
+  "relation-spouse": "जीवनसाथी",
+  "relation-son": "पुत्र",
+  "relation-daughter": "पुत्री",
+  "relation-brother": "भाई",
+  "relation-sister": "बहन",
+  "claim-title-advance-medical": "पीएफ अग्रिम — चिकित्सा उपचार",
+  "claim-purpose-medical": "चिकित्सा उपचार",
+  "document-supporting": "सहायक दस्तावेज़",
+  "claim-event-submitted": "दावा जमा किया गया",
+  "claim-event-submitted-body": "ऑनलाइन दावा प्राप्त हुआ।",
+  "claim-event-approved": "दावा स्वीकृत",
+  "claim-event-approved-body": "पात्रता और बैंक सत्यापन पूरा हुआ।",
+  "claim-event-settled": "भुगतान का निपटान हुआ",
+  "claim-event-settled-body": "राशि सत्यापित बैंक खाते में जमा की गई।",
+  "claim-decision-medical-limit": "पात्र चिकित्सा अग्रिम सीमा के भीतर स्वीकृत।",
+  "grievance-category-contribution": "पीएफ अंशदान और पासबुक",
+  "grievance-category-transfer": "पीएफ खाते का स्थानांतरण",
+  "grievance-subcategory-not-reflected": "अंशदान दिखाई नहीं दे रहा",
+  "grievance-subcategory-transfer-status": "स्थानांतरण स्थिति अपडेट नहीं हुई",
+  "grievance-subject-missing-contribution": "जून 2026 का अंशदान पासबुक में नहीं है",
+  "grievance-body-missing-contribution":
+    "नियोक्ता ने अंशदान काट लिया था, लेकिन यह मेरी सदस्य पासबुक में दिखाई नहीं दे रहा है।",
+  "grievance-subject-transfer-status": "पिछली सेवा की स्थानांतरण स्थिति",
+  "grievance-body-transfer-status":
+    "स्थानांतरण के बाद मेरी पिछली सदस्य आईडी सेवा इतिहास में दिखाई नहीं दी।",
+  "office-bandra": "क्षेत्रीय कार्यालय, बांद्रा",
+  "office-delhi-south": "क्षेत्रीय कार्यालय, दिल्ली दक्षिण",
+  "grievance-event-registered": "शिकायत दर्ज हुई",
+  "grievance-event-registered-body": "शिकायत प्राप्त हुई और पावती जारी की गई।",
+  "grievance-event-routed": "क्षेत्रीय कार्यालय को भेजी गई",
+  "grievance-event-routed-body": "जुड़ी सदस्य आईडी के आधार पर अपने-आप भेजी गई।",
+  "grievance-event-examination": "जाँच जारी",
+  "grievance-event-examination-ledger":
+    "क्षेत्रीय कार्यालय ने प्रतिष्ठान का अंशदान लेजर माँगा।",
+  "grievance-event-registered-delhi-body": "शिकायत प्राप्त हुई और दिल्ली दक्षिण को भेजी गई।",
+  "grievance-event-reconciled-body": "सदस्य खाते के रिकॉर्ड का मिलान किया गया।",
+  "grievance-event-resolved": "समाधान हुआ",
+  "grievance-event-resolved-body": "पिछली सेवा अब सदस्य सेवा इतिहास में दिखाई देती है।",
+  "nomination-event-draft": "ड्राफ़्ट सहेजा गया",
+  "nomination-event-draft-body": "परिवार और ईपीएफ नामित व्यक्ति का विवरण बाद के लिए सहेजा गया।",
+  "alert-nomination-title": "ई-नामांकन पूरा करें",
+  "alert-nomination-body": "आपके सहेजे गए नामांकन पर अभी आधार ई-साइन नहीं हुआ है।",
+  "alert-transfer-title": "पिछली सेवा स्थानांतरित की जा सकती है",
+  "alert-transfer-body": "आपकी Northwind Consulting सदस्य आईडी स्थानांतरण के लिए पात्र है।",
+  "notice-passbook-posting-title": "पासबुक लेजर पोस्टिंग",
+  "notice-passbook-posting-body":
+    "ECR अपग्रेड के बाद सितंबर–अक्टूबर 2025 के वेतन माह पोस्ट किए जा रहे हैं। कुछ अंशदान अस्थायी रूप से दिखाई न देना अपेक्षित है।",
+  "notice-nomination-title": "ई-नामांकन अनिवार्य है",
+  "notice-nomination-body":
+    "ईपीएफ योजना के अंतर्गत सदस्यों के लिए नामांकन दाखिल करना अनिवार्य है। आप सेवा के दौरान ई-नामांकन दाखिल या अपडेट कर सकते हैं।",
+  "notice-jeevan-pramaan-title": "डिजिटल जीवन प्रमाणपत्र",
+  "notice-jeevan-pramaan-body":
+    "पेंशनभोगी चेहरे से प्रमाणीकरण तकनीक का उपयोग करके घर से Jeevan Pramaan जमा कर सकते हैं।",
+  "notice-fraud-title": "धोखाधड़ी से सावधान रहें",
+  "notice-fraud-body":
+    "ईपीएफओ कभी भी कॉल, WhatsApp या सोशल मीडिया पर यूएएन, पासवर्ड, आधार, पैन, बैंक विवरण या ओटीपी नहीं माँगता।",
+};

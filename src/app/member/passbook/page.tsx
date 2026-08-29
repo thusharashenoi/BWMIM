@@ -7,9 +7,15 @@ import { MemberIdSelect, useSelectedAccount } from "@/components/member/member-i
 import { AlertBanner } from "@/components/ui/alert";
 import { PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
-import { memberServices } from "@/lib/data/member-services";
+import {
+  memberServices,
+  serviceDescriptionKey,
+  serviceTitleKey,
+} from "@/lib/data/member-services";
 import { mockPassbooks } from "@/lib/data/mock-member";
+import { CALENDAR_MONTHS } from "@/lib/months";
 import { useT } from "@/lib/i18n/locale-context";
+import { localizeSeed } from "@/lib/i18n/seed-text";
 import { formatInrExact } from "@/lib/utils";
 
 export default function PassbookPage() {
@@ -57,42 +63,42 @@ export default function PassbookPage() {
     <div>
       <PageHeader
         title={t("member.pages.passbookTitle")}
-        description={t("pb.desc")}
+        description={t("screens.passbook.description")}
         actions={
           <div className="flex flex-wrap gap-2">
             <Link href="/member/passbook/lite" className="btn-ghost">{t("member.passbookLite")}</Link>
-            <Link href="/member/archive" className="btn-ghost">{t("pb.archive")}</Link>
+            <Link href="/member/archive" className="btn-ghost">{t("screens.passbook.actions.archive")}</Link>
             <button type="button" className="btn-primary" onClick={() => window.print()}>
-              {t("prof.downloadPrint")}
+              {t("screens.passbook.actions.downloadPrint")}
             </button>
           </div>
         }
       />
-      <AlertBanner tone="info" title={t("pb.fullTitle")} className="mb-6">
-        {t("pb.fullBody")}
+      <AlertBanner tone="info" title={t("screens.passbook.banner.title")} className="mb-6">
+        {t("screens.passbook.banner.body")}
       </AlertBanner>
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <Link href={latestClaim ? `/member/claims/track?claim=${latestClaim.id}` : "/member/claims/track"} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:bg-navy-50">
-          <span className="text-xs font-semibold uppercase tracking-wider text-navy-600">{t("pb.claimStatus")}</span>
-          <strong className="mt-2 block text-sm">{latestClaim?.id ?? t("pb.noClaim")}</strong>
-          {latestClaim ? <span className="mt-3 block"><StatusBadge status={latestClaim.status} /></span> : <span className="mt-2 block text-xs text-navy-600">{t("pb.checkAll")}</span>}
+          <span className="text-xs font-semibold uppercase tracking-wider text-navy-600">{t("screens.passbook.claimStatus")}</span>
+          <strong className="mt-2 block text-sm">{latestClaim?.id ?? t("screens.passbook.noClaim")}</strong>
+          {latestClaim ? <span className="mt-3 block"><StatusBadge status={latestClaim.status} /></span> : <span className="mt-2 block text-xs text-navy-600">{t("screens.passbook.checkClaims")}</span>}
         </Link>
         <Link href={claimsService.href} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:bg-navy-50">
-          <strong className="text-sm">{t(claimsService.titleKey)}</strong>
-          <span className="mt-1 block text-xs text-navy-600">{t(claimsService.descriptionKey)}</span>
+          <strong className="text-sm">{t(serviceTitleKey(claimsService.id))}</strong>
+          <span className="mt-1 block text-xs text-navy-600">{t(serviceDescriptionKey(claimsService.id))}</span>
         </Link>
         <Link href={grievanceService.href} className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:bg-navy-50">
-          <strong className="text-sm">{t(grievanceService.titleKey)}</strong>
-          <span className="mt-1 block text-xs text-navy-600">{t("pb.report")}</span>
+          <strong className="text-sm">{t(serviceTitleKey(grievanceService.id))}</strong>
+          <span className="mt-1 block text-xs text-navy-600">{t("screens.passbook.reportIssue")}</span>
         </Link>
       </div>
       <Surface>
         <div className="grid gap-4 md:grid-cols-2">
           <MemberIdSelect />
           <label>
-            <span className="label">{t("pb.yearFilter")}</span>
+            <span className="label">{t("screens.passbook.yearFilter")}</span>
             <select className="input" value={year} onChange={(e) => setYear(e.target.value)}>
-              <option value="all">{t("pb.allYears")}</option>
+              <option value="all">{t("screens.passbook.allYears")}</option>
               {years.map((y) => (
                 <option key={y} value={y}>
                   {y}
@@ -103,34 +109,34 @@ export default function PassbookPage() {
         </div>
         <div className="mt-6 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <caption className="sr-only">{t("lite.caption")} — {account.establishmentName}</caption>
+            <caption className="sr-only">{t("screens.passbook.table.caption", { employer: account.establishmentName })}</caption>
             <thead>
-              <tr className="border-b border-navy-100 text-xs font-semibold tracking-wide text-navy-600">
-                <th scope="col" className="py-2 pr-4">{t("pb.wageMonth")}</th>
-                <th scope="col" className="py-2 pr-4 text-right">{t("lite.employee")}</th>
-                <th scope="col" className="py-2 pr-4 text-right">{t("lite.employer")}</th>
-                <th scope="col" className="py-2 pr-4 text-right">{t("lite.pension")}</th>
-                <th scope="col" className="py-2 pr-4 text-right">{t("pb.interest")}</th>
-                <th scope="col" className="py-2">{t("pb.remarks")}</th>
+              <tr className="border-b border-navy-100 text-xs uppercase tracking-wider text-navy-600">
+                <th scope="col" className="py-2 pr-4">{t("screens.passbook.table.wageMonth")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("screens.passbook.table.employee")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("screens.common.employer")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("screens.passbook.table.pension")}</th>
+                <th scope="col" className="py-2 pr-4 text-right">{t("screens.passbook.table.interest")}</th>
+                <th scope="col" className="py-2">{t("screens.common.remarks")}</th>
               </tr>
             </thead>
             <tbody>
               {visible.map((row) => (
                 <tr key={`${row.year}-${row.month}`} className="border-b border-navy-50">
                   <th scope="row" className="whitespace-nowrap py-2 pr-4 font-medium">
-                    {t(`months.m${row.month}`)} {row.year}
+                    {t(`screens.passbook.months.${CALENDAR_MONTHS[row.month - 1].en.toLowerCase()}`)} {row.year}
                   </th>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{formatInrExact(row.employeeShare)}</td>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{formatInrExact(row.employerShare)}</td>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{formatInrExact(row.pensionShare)}</td>
                   <td className="whitespace-nowrap py-2 pr-4 text-right tabular-nums">{row.interest ? formatInrExact(row.interest) : "—"}</td>
-                  <td className="py-2 text-navy-700">{row.remarks.toLowerCase().includes("interest") ? t("pb.interestCredit") : t("pb.monthly")}</td>
+                  <td className="py-2 text-navy-700">{localizeSeed(t, row.remarks)}</td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
               <tr className="font-semibold">
-                <th scope="row" className="pt-3 pr-4">{t("pb.total")}</th>
+                <th scope="row" className="pt-3 pr-4">{t("screens.common.total")}</th>
                 <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.employeeShare)}</td>
                 <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.employerShare)}</td>
                 <td className="pt-3 pr-4 text-right tabular-nums">{formatInrExact(totals.pensionShare)}</td>

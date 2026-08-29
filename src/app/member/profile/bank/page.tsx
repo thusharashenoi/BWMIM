@@ -14,9 +14,9 @@ export default function BankProfilePage() {
 
   return (
     <div>
-      <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("prof.bank") }]} />
-      <PageHeader title={t("prof.editBank")} description={t("prof.bankStay")} />
-      {saved ? <AlertBanner tone="success" title={t("prof.bankSaved")} className="mb-5" /> : null}
+      <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("screens.profile.sections.bank.title") }]} />
+      <PageHeader title={t("screens.profile.bank.editTitle")} description={t("screens.profile.bank.description")} />
+      {saved ? <AlertBanner tone="success" title={t("screens.profile.bank.saved")} className="mb-5" /> : null}
       <Surface>
         <form
           className="grid gap-4"
@@ -32,19 +32,19 @@ export default function BankProfilePage() {
           }}
         >
           <label>
-            <span className="label">{t("prof.bankName")}</span>
+            <span className="label">{t("screens.profile.bank.name")}</span>
             <input className="input" name="bankName" defaultValue={session.profile.bankName} />
           </label>
           <label>
-            <span className="label">{t("prof.account")}</span>
+            <span className="label">{t("screens.profile.bank.accountNumber")}</span>
             <input className="input" name="accountNumber" defaultValue={session.profile.accountNumber} />
           </label>
           <label>
-            <span className="label">{t("prof.ifsc")}</span>
+            <span className="label">{t("screens.profile.bank.ifsc")}</span>
             <input className="input" name="ifsc" defaultValue={session.profile.ifsc} />
           </label>
           <button type="submit" className="btn-primary w-fit">
-            {t("prof.saveBank")}
+            {t("screens.profile.bank.save")}
           </button>
         </form>
       </Surface>

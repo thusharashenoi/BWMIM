@@ -14,9 +14,9 @@ export default function ContactProfilePage() {
 
   return (
     <div>
-      <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("prof.contact") }]} />
-      <PageHeader title={t("prof.editContact")} />
-      {saved ? <AlertBanner tone="success" title={t("prof.contactSaved")} className="mb-5" /> : null}
+      <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("screens.profile.sections.contact.title") }]} />
+      <PageHeader title={t("screens.profile.contact.editTitle")} />
+      {saved ? <AlertBanner tone="success" title={t("screens.profile.contact.saved")} className="mb-5" /> : null}
       <Surface>
         <form
           className="grid gap-4"
@@ -34,29 +34,29 @@ export default function ContactProfilePage() {
           }}
         >
           <label>
-            <span className="label">{t("prof.mobile")}</span>
+            <span className="label">{t("screens.profile.contact.mobile")}</span>
             <input className="input" name="mobile" defaultValue={session.profile.mobile} />
           </label>
           <label>
-            <span className="label">{t("prof.email")}</span>
+            <span className="label">{t("screens.profile.contact.email")}</span>
             <input className="input" name="email" type="email" defaultValue={session.profile.email} />
           </label>
           <label>
-            <span className="label">{t("prof.address")}</span>
+            <span className="label">{t("screens.common.address")}</span>
             <input className="input" name="address" defaultValue={session.profile.address} />
           </label>
           <div className="grid gap-4 md:grid-cols-2">
             <label>
-              <span className="label">{t("prof.city")}</span>
+              <span className="label">{t("screens.profile.contact.city")}</span>
               <input className="input" name="city" defaultValue={session.profile.city} />
             </label>
             <label>
-              <span className="label">{t("prof.pin")}</span>
+              <span className="label">{t("screens.profile.contact.pinCode")}</span>
               <input className="input" name="pincode" defaultValue={session.profile.pincode} />
             </label>
           </div>
           <button type="submit" className="btn-primary w-fit">
-            {t("prof.saveContact")}
+            {t("screens.profile.contact.save")}
           </button>
         </form>
       </Surface>

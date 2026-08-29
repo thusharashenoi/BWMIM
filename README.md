@@ -66,7 +66,28 @@ Family declaration, nominee CRUD, 100% share check, guardian for minors, Aadhaar
 Inbox of official notices + workflow events. Read/unread, pin, filters, mark all read, bell badge.
 
 ### Languages
-Switcher: English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi. UI chrome and dictionary strings are translated; numbers, UAN/OTP/demo credentials, and abbreviations (UAN, EPFO, KYC, EPFiGMS) stay as-is.
+Switcher: English, Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi.
+
+The whole member portal is translated, not just the chrome — page bodies, form labels, step names, validation messages, service cards, status badges, timelines and seeded record text all follow the selected language. Untranslated by design: numbers, amounts, dates, UAN / member IDs / reference numbers, demo credentials, and official abbreviations (UAN, EPFO, EPF, EPS, EDLI, KYC, PAN, EPFiGMS, IFSC).
+
+A locale is a set of independently editable packs, so one language can be worked on without touching the others:
+
+| Pack | Holds |
+| --- | --- |
+| `src/lib/i18n/locales/<loc>.ts` | Chrome, navigation, page titles |
+| `src/lib/i18n/screens/<loc>.ts` | Member screen bodies (`screens.*`) |
+| `src/lib/i18n/services/<loc>.ts` | Service registry copy + search keywords (`services.*`) |
+| `src/lib/i18n/seed/<loc>.ts` | Seeded record text (`seed.*`) |
+| `src/lib/i18n/grievance-desk/<loc>.ts` | EPFiGMS grievance desk (`grievanceDesk.*`) |
+
+`Dictionary` is derived from the English packs, so TypeScript fails the build if a locale is missing a key. A missing key at runtime falls back to English rather than showing a raw key path.
+
+Records persisted to `localStorage` always store language-neutral English; labels are resolved at render time (`localizeSeed` in `src/lib/i18n/seed-text.ts`), so a claim filed in Bengali reads correctly after switching to English. Text the member typed is never rewritten.
+
+```bash
+npm run check:i18n            # per-locale coverage: missing keys + values still identical to English
+npm run check:i18n -- --locale=ta --verbose
+```
 
 ## Notes
 - Prototype only — no real EPFO transactions or file upload storage.

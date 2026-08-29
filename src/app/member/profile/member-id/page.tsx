@@ -4,22 +4,24 @@ import { MemberIdSelect, useSelectedAccount } from "@/components/member/member-i
 import { AlertBanner } from "@/components/ui/alert";
 import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
+import { useT } from "@/lib/i18n/locale-context";
 import { formatInr } from "@/lib/utils";
 
 export default function MemberIdPage() {
   const { session } = useAuth();
+  const t = useT();
   const selected = useSelectedAccount();
   if (!session || !selected) return null;
 
   return (
     <div>
-      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "Member IDs" }]} />
+      <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("screens.profile.sections.memberId.title") }]} />
       <PageHeader
-        title="Select member ID"
-        description="This service is available. Switching IDs updates passbook, claims and balances immediately."
+        title={t("member.selectMember")}
+        description={t("screens.profile.memberId.description")}
       />
-      <AlertBanner tone="success" title="Service available" className="mb-5">
-        {session.accounts.length} member IDs are linked to UAN {session.uan}.
+      <AlertBanner tone="success" title={t("screens.profile.memberId.available")} className="mb-5">
+        {t("screens.profile.memberId.linked", { count: session.accounts.length, uan: session.uan })}
       </AlertBanner>
       <Surface>
         <MemberIdSelect />
@@ -32,13 +34,15 @@ export default function MemberIdPage() {
               }`}
             >
               <p className="text-xs uppercase tracking-wider text-navy-600">
-                {account.isCurrent ? "Current" : "Previous"} · {account.establishmentCode}
+                {account.isCurrent ? t("screens.profile.memberId.current") : t("screens.profile.memberId.previous")} · {account.establishmentCode}
               </p>
               <p className="font-semibold">{account.establishmentName}</p>
               <p className="mt-1 font-mono text-xs">{account.memberId}</p>
               <p className="mt-2 text-sm text-navy-700">
-                {account.dateOfJoining}
-                {account.dateOfExit ? ` – ${account.dateOfExit}` : " – present"}
+                {t("screens.profile.memberId.period", {
+                  from: account.dateOfJoining,
+                  to: account.dateOfExit ?? t("screens.profile.memberId.present"),
+                })}
               </p>
               <p className="mt-2 font-display text-xl">{formatInr(account.employeeShare + account.employerShare + account.interest)}</p>
             </article>

@@ -15,10 +15,10 @@ export default function MemberGrievancePage() {
     <div>
       <PageHeader
         title={`${t("member.pages.grievanceTitle")} · EPFiGMS`}
-        description="Grievances use the same UAN session as Member e-Sewa and Passbook. You do not log in again."
+        description={t("screens.grievance.description")}
       />
-      <AlertBanner tone="success" title="Single login" className="mb-6">
-        Signed in as {session.name}. Your UAN is pre-filled on the register form.
+      <AlertBanner tone="success" title={t("screens.grievance.singleLogin")} className="mb-6">
+        {t("screens.grievance.signedInAs", { name: session.name })}
       </AlertBanner>
       <EpfigmsDesk />
     </div>
