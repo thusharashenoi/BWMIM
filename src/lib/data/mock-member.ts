@@ -142,41 +142,49 @@ export const publicAlerts: AlertItem[] = [
 
 export const whatsNew = [
   {
+    id: "n1",
     title: "Constitution of a fresh panel of Advocates to represent EPFO before various legal forums situated in Uttarakhand State (Block year 2026 to 2029)",
     date: "2026",
     href: "/news",
   },
   {
+    id: "n2",
     title: "Venue Details of Nidhi Aapke Nikat 2.0 camps — 27th March 2026",
     date: "Mar 2026",
     href: "/news",
   },
   {
+    id: "n3",
     title: "Constitution of fresh panel of Advocates to represent EPFO before various legal fora situated in Delhi State (Block year 2026 to 2029)",
     date: "2026",
     href: "/news",
   },
   {
+    id: "n4",
     title: "Empanelment of Advocates for Haryana Zone for Block Year 2026–28 (till 31.12.2028)",
     date: "2026",
     href: "/news",
   },
   {
+    id: "n5",
     title: "Venue Details of Nidhi Aapke Nikat 2.0 camps — 27th February 2026",
     date: "Feb 2026",
     href: "/news",
   },
   {
+    id: "n6",
     title: "NOTICE INVITING APPLICATION FOR EMPANELMENT OF ADVOCATES FOR BLOCK YEAR 2026-29 FOR EPFO, TELANGANA ZONE",
     date: "2026",
     href: "/news",
   },
   {
+    id: "n7",
     title: "Expression of Interest (EOI) for Empanelment of Chartered Accountant Firms — Regional Office, Ranchi",
     date: "2026",
     href: "/news",
   },
   {
+    id: "n8",
     title: "A new functionality on Unified Portal has been launched to facilitate members and Employers to submit Member profile updation requests online",
     date: "2026",
     href: "/news",

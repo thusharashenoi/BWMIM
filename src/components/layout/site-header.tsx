@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/layout/logo";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { AccessToolbar } from "@/components/layout/access-toolbar";
 import { IconChevron, IconMenu, IconSearch, IconUser, IconClose } from "@/components/ui/icons";
 import { publicNav } from "@/lib/data/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -29,7 +29,7 @@ export function SiteHeader() {
             <span className="hidden text-white/50 sm:inline">|</span>
             <span className="hidden text-white/75 sm:inline">{t("brand.unifiedHint")}</span>
           </div>
-          <LanguageSwitcher />
+          <AccessToolbar variant="dark" />
         </div>
       </div>
 
@@ -59,7 +59,7 @@ export function SiteHeader() {
             type="button"
             className="btn-ghost px-3 lg:hidden"
             aria-expanded={open}
-            aria-label="Open menu"
+            aria-label={t("common.openMenu")}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <IconClose /> : <IconMenu />}

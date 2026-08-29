@@ -12,9 +12,11 @@ import { useT } from "@/lib/i18n/locale-context";
 export function SignInCard({
   title,
   defaultNext,
+  minimal = false,
 }: {
   title: string;
   defaultNext: string;
+  minimal?: boolean;
 }) {
   const t = useT();
   const { login, session } = useAuth();
@@ -44,13 +46,13 @@ export function SignInCard({
         router.push(next.startsWith("/") ? next : defaultNext);
       }}
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy-600">Universal Account Number (UAN)</p>
-      <h2 className="mt-1 font-display text-2xl font-semibold text-navy-950">{title}</h2>
-      <p className="mt-2 text-sm text-navy-700">
-        One-time login. After this you get Member e-Sewa, Passbook and EPFiGMS grievances in the same session.
-      </p>
+      <h2 className="text-center font-display text-2xl font-semibold text-navy-950">{title}</h2>
 
-      {session ? <div className="mt-4"><SessionHub compact /></div> : null}
+      {!minimal && session ? (
+        <div className="mt-4">
+          <SessionHub compact />
+        </div>
+      ) : null}
       {error ? (
         <AlertBanner tone="danger" title="Could not sign in" className="mt-4">
           {error}
@@ -74,7 +76,9 @@ export function SignInCard({
           setUan(e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 12));
         }}
       />
-      <p className="mt-1.5 text-xs text-navy-700">Pasting is allowed. Official portal blocked paste — this redesign does not.</p>
+      {!minimal ? (
+        <p className="mt-1.5 text-xs text-navy-700">Pasting is allowed. Official portal blocked paste — this redesign does not.</p>
+      ) : null}
 
       <label className="label mt-5" htmlFor="password">
         Password *
@@ -110,8 +114,8 @@ export function SignInCard({
         </button>
       </div>
 
-      <p className="mt-5 text-xs text-navy-600">{t("login.demo")}</p>
-      <Link href="/forgot-password" className="mt-3 inline-block text-sm font-semibold text-navy-800 hover:underline">
+      {!minimal ? <p className="mt-5 text-xs text-navy-600">{t("login.demo")}</p> : null}
+      <Link href="/forgot-password" className="mt-4 inline-block text-sm font-semibold text-navy-800 hover:underline">
         Forgot Password?
       </Link>
     </form>

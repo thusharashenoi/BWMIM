@@ -1,45 +1,46 @@
+"use client";
+
 import Link from "next/link";
 import { officialHeadOffice, officialRelatedLinks } from "@/lib/data/official";
 import { useT } from "@/lib/i18n/locale-context";
 
-const columns = [
-  {
-    title: "Online Services",
-    links: [
-      { href: "/login", label: "Member e-Sewa" },
-      { href: "/employer/login", label: "Employer e-Sewa" },
-      { href: "/passbook", label: "Member Passbook" },
-      { href: "/pensioners", label: "Pensioners' Portal" },
-      { href: "/know-your-uan", label: "Know your UAN" },
-    ],
-  },
-  {
-    title: "Our Services",
-    links: [
-      { href: "/services/employees", label: "For Employees" },
-      { href: "/services/employers", label: "For Employers" },
-      { href: "/services/pensioners", label: "For Pensioners" },
-      { href: "/services/international-workers", label: "International Workers" },
-      { href: "/calculators/pension", label: "Pension Calculator" },
-      { href: "/calculators/edli", label: "EDLI Calculator" },
-    ],
-  },
-  {
-    title: "Miscellaneous",
-    links: [
-      { href: "/about", label: "About EPFO" },
-      { href: "/downloads", label: "Downloads" },
-      { href: "/miscellaneous/rti", label: "RTI Act" },
-      { href: "/member/grievance", label: "EPFiGMS" },
-      { href: "/miscellaneous/citizens-charter", label: "Citizen's Charter" },
-      { href: "/contact", label: "Directory / Contact" },
-      { href: "/faq", label: "FAQs" },
-    ],
-  },
-];
-
 export function SiteFooter() {
   const t = useT();
+  const columns = [
+    {
+      title: t("footer.onlineServices"),
+      links: [
+        { href: "/login", label: t("nav.memberPortal") },
+        { href: "/employer/login", label: t("nav.employerPortal") },
+        { href: "/passbook", label: t("nav.passbook") },
+        { href: "/pensioners", label: t("nav.pensionersPortal") },
+        { href: "/know-your-uan", label: t("nav.knowUan") },
+      ],
+    },
+    {
+      title: t("footer.ourServices"),
+      links: [
+        { href: "/services/employees", label: t("nav.forEmployees") },
+        { href: "/services/employers", label: t("nav.forEmployers") },
+        { href: "/services/pensioners", label: t("nav.forPensioners") },
+        { href: "/services/international-workers", label: t("nav.forIw") },
+        { href: "/calculators/pension", label: t("nav.pensionCalc") },
+        { href: "/calculators/edli", label: t("nav.edliCalc") },
+      ],
+    },
+    {
+      title: t("footer.miscellaneous"),
+      links: [
+        { href: "/about", label: t("nav.about") },
+        { href: "/downloads", label: t("nav.downloads") },
+        { href: "/miscellaneous/rti", label: t("footer.rtiAct") },
+        { href: "/member/grievance", label: t("nav.grievance") },
+        { href: "/miscellaneous/citizens-charter", label: t("nav.charter") },
+        { href: "/contact", label: t("footer.directory") },
+        { href: "/faq", label: t("nav.faq") },
+      ],
+    },
+  ];
 
   return (
     <footer className="mt-16 border-t border-navy-200 bg-navy-950 text-white">
@@ -51,9 +52,9 @@ export function SiteFooter() {
             {officialHeadOffice.lines.slice(2).join(", ")}
           </p>
           <p className="mt-4 text-sm text-white/80">
-            Helpline <span className="font-semibold text-white">{officialHeadOffice.helpline}</span>
+            {t("footer.helpline")} <span className="font-semibold text-white">{officialHeadOffice.helpline}</span>
             <br />
-            {officialHeadOffice.helplineHours}
+            {t("footer.helplineHours")}
             <br />
             {officialHeadOffice.sms}
           </p>
@@ -82,8 +83,8 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 pb-4 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© Employees&apos; Provident Fund Organisation, Ministry of Labour &amp; Employment, Government of India.</p>
-          <p>https://www.epfindia.gov.in is the only official website of EPFO.</p>
+          <p>© {t("footer.copyright")}</p>
+          <p>{t("footer.officialSite")}</p>
         </div>
       </div>
     </footer>

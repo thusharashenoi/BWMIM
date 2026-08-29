@@ -181,17 +181,17 @@ export const officialDirectory = [
 ];
 
 export const officialOnlineServices = [
-  { href: "/online-services/establishment-search", label: "Establishment e-Report Card / Search" },
-  { href: "/employer/login", label: "Principal Employers — CAIU Portal" },
-  { href: "/pensioners", label: "Pensioners' Portal" },
-  { href: "/calculators/edli", label: "EDLI Calculator" },
-  { href: "/calculators/pension", label: "Pension Calculator" },
-  { href: "/pensioners", label: "Jeevan Pramaan (Digital Life Certificate)" },
-  { href: "/online-services/establishment-search", label: "TRRN Query Search" },
-  { href: "/services/international-workers", label: "International Workers Portal" },
-  { href: "/login", label: "Member e-Sewa (Unified Portal)" },
-  { href: "/passbook", label: "Member Passbook" },
-  { href: "/employer/login", label: "Employer e-Sewa" },
+  { href: "/online-services/establishment-search", labelKey: "online.estSearch" },
+  { href: "/employer/login", labelKey: "online.caiu" },
+  { href: "/pensioners", labelKey: "online.pensioners" },
+  { href: "/calculators/edli", labelKey: "online.edliCalc" },
+  { href: "/calculators/pension", labelKey: "online.pensionCalc" },
+  { href: "/pensioners", labelKey: "online.jeevan" },
+  { href: "/online-services/establishment-search", labelKey: "online.trrn" },
+  { href: "/services/international-workers", labelKey: "online.iw" },
+  { href: "/login", labelKey: "online.memberUnified" },
+  { href: "/passbook", labelKey: "online.passbook" },
+  { href: "/employer/login", labelKey: "online.employer" },
 ];
 
 export const officialRelatedLinks = [
