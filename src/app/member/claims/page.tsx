@@ -11,70 +11,99 @@ import { formatInr } from "@/lib/utils";
 
 const claimGroups = [
   {
-    title: "Withdraw or settle my PF / pension",
-    description: "Composite Claim Form (Aadhaar or Non-Aadhaar)",
+    titleKey: "screens.claims.overview.groups.settlement.title",
+    descriptionKey: "screens.claims.overview.groups.settlement.description",
     items: [
-      { href: "/member/claims/form-19", title: "Leave service and settle PF", form: "Form 19", eligibility: "Exited member ID; PAN also needed when service is under 5 years." },
-      { href: "/member/claims/form-10c", title: "Withdraw pension or get a scheme certificate", form: "Form 10C", eligibility: "Exited member ID; withdrawal benefit applies below 10 years of service." },
-      { href: "/member/claims/form-31", title: "Take a PF advance", form: "Form 31", eligibility: "Active member ID; limits depend on your reason and balance." },
+      { href: "/member/claims/form-19", titleKey: "screens.claims.overview.items.form19.title", form: "Form 19", eligibilityKey: "screens.claims.overview.items.form19.eligibility" },
+      { href: "/member/claims/form-10c", titleKey: "screens.claims.overview.items.form10c.title", form: "Form 10C", eligibilityKey: "screens.claims.overview.items.form10c.eligibility" },
+      { href: "/member/claims/form-31", titleKey: "screens.claims.overview.items.form31.title", form: "Form 31", eligibilityKey: "screens.claims.overview.items.form31.eligibility" },
     ],
   },
   {
-    title: "Start a monthly pension",
-    description: "Pension application",
+    titleKey: "screens.claims.overview.groups.pension.title",
+    descriptionKey: "screens.claims.overview.groups.pension.description",
     items: [
-      { href: "/member/claims/form-10d", title: "Apply for monthly pension", form: "Form 10D", eligibility: "Usually 10+ years of pensionable service and the applicable pension age/event." },
+      { href: "/member/claims/form-10d", titleKey: "screens.claims.overview.items.form10d.title", form: "Form 10D", eligibilityKey: "screens.claims.overview.items.form10d.eligibility" },
     ],
   },
   {
-    title: "Transfer an old PF account",
-    description: "Dedicated transfer workflow",
+    titleKey: "screens.claims.overview.groups.transfer.title",
+    descriptionKey: "screens.claims.overview.groups.transfer.description",
     items: [
-      { href: "/member/transfer", title: "Move service and balance to my current account", form: "Form 13", eligibility: "A previous and a current member ID with matching personal details." },
+      { href: "/member/transfer", titleKey: "screens.claims.overview.items.form13.title", form: "Form 13", eligibilityKey: "screens.claims.overview.items.form13.eligibility" },
     ],
   },
   {
-    title: "Claim benefits after a member's death",
-    description: "Composite death claim",
+    titleKey: "screens.claims.overview.groups.death.title",
+    descriptionKey: "screens.claims.overview.groups.death.description",
     items: [
-      { href: "/member/claims/death-claim", title: "Claim PF, pension and EDLI", form: "Forms 20, 10D & 5-IF", eligibility: "Family member, eligible dependant or recorded nominee with supporting proof." },
+      { href: "/member/claims/death-claim", titleKey: "screens.claims.overview.items.death.title", formKey: "screens.claims.overview.items.death.form", eligibilityKey: "screens.claims.overview.items.death.eligibility" },
     ],
   },
 ];
+
+const purposeKeys: Record<string, string> = {
+  "Cessation of employment": "screens.claims.purposes.cessation",
+  Retirement: "screens.claims.purposes.retirement",
+  "Permanent disablement": "screens.claims.purposes.disablement",
+  "Withdrawal benefit": "screens.claims.purposes.withdrawalBenefit",
+  "Scheme certificate": "screens.claims.purposes.schemeCertificate",
+  "Superannuation pension": "screens.claims.purposes.superannuationPension",
+  "Early pension": "screens.claims.purposes.earlyPension",
+  "Disablement pension": "screens.claims.purposes.disablementPension",
+  "Widow / widower pension": "screens.claims.purposes.widowPension",
+  "Medical treatment": "screens.claims.purposes.medicalTreatment",
+  Housing: "screens.claims.purposes.housing",
+  Education: "screens.claims.purposes.education",
+  Marriage: "screens.claims.purposes.marriage",
+  "Natural calamity": "screens.claims.purposes.naturalCalamity",
+  "PF balance (Form 20)": "screens.claims.purposes.pfBalance",
+  "Monthly pension (Form 10D)": "screens.claims.purposes.monthlyPension",
+  "EDLI insurance (Form 5-IF)": "screens.claims.purposes.edliInsurance",
+  "All applicable benefits": "screens.claims.purposes.allBenefits",
+};
 
 export default function ClaimsPage() {
   const { session } = useAuth();
   const t = useT();
   if (!session) return null;
+  const claimTitle = (claim: (typeof session.claims)[number]) => {
+    const typeKey = `screens.claims.types.${claim.type}`;
+    const translatedType = t(typeKey);
+    if (translatedType === typeKey) return claim.title;
+    if (!claim.purpose) return translatedType;
+    const purposeKey = purposeKeys[claim.purpose];
+    return purposeKey ? t("screens.claims.titleWithPurpose", { type: translatedType, purpose: t(purposeKey) }) : claim.title;
+  };
 
   return (
     <div>
       <PageHeader
         title={t("member.pages.claimsTitle")}
-        description="EPFO has consolidated settlement forms into the Composite Claim Form (Aadhaar / Non-Aadhaar), replacing Forms 19, 10C and 31. Form 10D remains for monthly pension; Form 13 for transfer; a separate composite form covers death claims (20, 10D, 5-IF)."
+        description={t("screens.claims.overview.description")}
         actions={
           <Link href="/member/claims/track" className="btn-ghost">
-            Track a claim
+            {t("screens.claims.overview.trackAction")}
           </Link>
         }
       />
-      <AlertBanner tone="info" title="Eligibility checklist" className="mb-6">
-        Activated UAN, Aadhaar-seeded mobile, bank + IFSC, and PAN for Form 19 when service is under five years.
+      <AlertBanner tone="info" title={t("screens.claims.overview.eligibilityChecklist")} className="mb-6">
+        {t("screens.claims.overview.eligibilityChecklistBody")}
       </AlertBanner>
       <div className="mb-6 max-w-xl">
         <MemberIdSelect />
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         {claimGroups.map((group) => (
-          <section key={group.title} className="rounded-3xl border border-navy-100 bg-white p-5 shadow-card">
-            <h2 className="font-display text-xl font-semibold text-navy-950">{group.title}</h2>
-            <p className="mt-1 text-sm text-navy-600">{group.description}</p>
+          <section key={group.titleKey} className="rounded-3xl border border-navy-100 bg-white p-5 shadow-card">
+            <h2 className="font-display text-xl font-semibold text-navy-950">{t(group.titleKey)}</h2>
+            <p className="mt-1 text-sm text-navy-600">{t(group.descriptionKey)}</p>
             <div className="mt-4 grid gap-3">
               {group.items.map((item) => (
                 <Link key={item.href} href={item.href} className="rounded-2xl border border-navy-100 p-4 hover:bg-navy-50">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-saffron-700">{item.form}</span>
-                  <h3 className="mt-1 font-semibold text-navy-950">{item.title}</h3>
-                  <p className="mt-1 text-xs text-navy-600"><strong>Eligibility:</strong> {item.eligibility}</p>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-saffron-700">{"formKey" in item ? t(item.formKey) : item.form}</span>
+                  <h3 className="mt-1 font-semibold text-navy-950">{t(item.titleKey)}</h3>
+                  <p className="mt-1 text-xs text-navy-600"><strong>{t("screens.claims.overview.eligibility")}</strong> {t(item.eligibilityKey)}</p>
                 </Link>
               ))}
             </div>
@@ -82,23 +111,23 @@ export default function ClaimsPage() {
         ))}
       </div>
       <Surface className="mt-8">
-        <h2 className="font-semibold text-navy-950">Recent claims</h2>
+        <h2 className="font-semibold text-navy-950">{t("screens.claims.overview.recentClaims")}</h2>
         <div className="mt-4 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
             <thead>
               <tr className="text-xs uppercase tracking-wider text-navy-600">
-                <th scope="col" className="py-2 pr-4">ID</th>
-                <th scope="col" className="py-2 pr-4">Type</th>
-                <th scope="col" className="py-2 pr-4">Amount</th>
-                <th scope="col" className="py-2 pr-4">Status</th>
-                <th scope="col" className="py-2">Updated</th>
+                <th scope="col" className="py-2 pr-4">{t("screens.claims.overview.id")}</th>
+                <th scope="col" className="py-2 pr-4">{t("screens.common.type")}</th>
+                <th scope="col" className="py-2 pr-4">{t("common.amount")}</th>
+                <th scope="col" className="py-2 pr-4">{t("common.status")}</th>
+                <th scope="col" className="py-2">{t("screens.claims.overview.updated")}</th>
               </tr>
             </thead>
             <tbody>
               {session.claims.slice(0, 5).map((claim) => (
                 <tr key={claim.id} className="border-t border-navy-50">
                   <td className="py-2 pr-4 font-medium"><Link className="underline decoration-navy-200 underline-offset-2" href={`/member/claims/track?claim=${claim.id}`}>{claim.id}</Link></td>
-                  <td className="py-2 pr-4">{claim.title}</td>
+                  <td className="py-2 pr-4">{claimTitle(claim)}</td>
                   <td className="py-2 pr-4">{formatInr(claim.amount)}</td>
                   <td className="py-2 pr-4">
                     <StatusBadge status={claim.status} />

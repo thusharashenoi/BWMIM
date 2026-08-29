@@ -1,0 +1,71 @@
+import type { SeedDictionary } from "@/lib/i18n/seed/en";
+
+export const seedMr: SeedDictionary = {
+  "remark-annual-interest": "वार्षिक व्याज जमा",
+  "remark-monthly-contribution": "मासिक योगदान",
+  "archive-closed-member-id":
+    "सेवा सोडल्याच्या दिनांकानंतरचा मागील रोजगार. वर्तमान सेवेवर थेट पासबुक केंद्रित राहावे म्हणून तो येथे ठेवला आहे.",
+  "archive-legacy-pre-uan":
+    "UAN-पूर्व जुने PF खाते. हे वेतन महिने थेट सदस्य पासबुकमध्ये पोस्ट केलेले नाहीत.",
+  "gender-female": "महिला",
+  "gender-male": "पुरुष",
+  "gender-transgender": "ट्रान्सजेंडर",
+  "relation-father": "वडील",
+  "relation-mother": "आई",
+  "relation-spouse": "जोडीदार",
+  "relation-son": "मुलगा",
+  "relation-daughter": "मुलगी",
+  "relation-brother": "भाऊ",
+  "relation-sister": "बहीण",
+  "claim-title-advance-medical": "PF अग्रिम — वैद्यकीय उपचार",
+  "claim-purpose-medical": "वैद्यकीय उपचार",
+  "document-supporting": "पूरक दस्तऐवज",
+  "claim-event-submitted": "दावा सादर झाला",
+  "claim-event-submitted-body": "ऑनलाइन दावा प्राप्त झाला.",
+  "claim-event-approved": "दावा मंजूर झाला",
+  "claim-event-approved-body": "पात्रता आणि बँक पडताळणी पूर्ण झाली.",
+  "claim-event-settled": "देयकाचा निपटारा झाला",
+  "claim-event-settled-body": "पडताळलेल्या बँक खात्यात रक्कम जमा झाली.",
+  "claim-decision-medical-limit": "पात्र वैद्यकीय अग्रिम मर्यादेत मंजूर.",
+  "grievance-category-contribution": "PF योगदान व पासबुक",
+  "grievance-category-transfer": "PF खात्याचे हस्तांतरण",
+  "grievance-subcategory-not-reflected": "योगदान दिसत नाही",
+  "grievance-subcategory-transfer-status": "हस्तांतरण स्थिती अद्ययावत नाही",
+  "grievance-subject-missing-contribution": "जून 2026 चे योगदान पासबुकमध्ये नाही",
+  "grievance-body-missing-contribution":
+    "नियोक्त्याने योगदान वजा केले, पण ते माझ्या सदस्य पासबुकमध्ये दिसत नाही.",
+  "grievance-subject-transfer-status": "मागील सेवा हस्तांतरण स्थिती",
+  "grievance-body-transfer-status":
+    "हस्तांतरणानंतर माझा मागील सदस्य आयडी सेवा इतिहासात दिसला नाही.",
+  "office-bandra": "क्षेत्रीय कार्यालय, Bandra",
+  "office-delhi-south": "क्षेत्रीय कार्यालय, Delhi South",
+  "grievance-event-registered": "तक्रार नोंदवली",
+  "grievance-event-registered-body": "तक्रार प्राप्त झाली आणि पोचपावती तयार झाली.",
+  "grievance-event-routed": "क्षेत्रीय कार्यालयाकडे पाठवली",
+  "grievance-event-routed-body": "जोडलेल्या सदस्य आयडीच्या आधारे आपोआप पाठवली.",
+  "grievance-event-examination": "तपासणी सुरू",
+  "grievance-event-examination-ledger":
+    "क्षेत्रीय कार्यालयाने आस्थापनेचे योगदान लेजर मागवले.",
+  "grievance-event-registered-delhi-body": "तक्रार प्राप्त झाली आणि Delhi South कडे पाठवली.",
+  "grievance-event-reconciled-body": "सदस्य खात्याच्या नोंदींचा ताळमेळ घालण्यात आला.",
+  "grievance-event-resolved": "निराकरण झाले",
+  "grievance-event-resolved-body": "मागील सेवा आता सदस्य सेवा इतिहासात दिसते.",
+  "nomination-event-draft": "मसुदा जतन झाला",
+  "nomination-event-draft-body": "कुटुंब आणि EPF नामनिर्देशित व्यक्तीचे तपशील नंतरसाठी जतन झाले.",
+  "alert-nomination-title": "ई-नामनिर्देशन पूर्ण करा",
+  "alert-nomination-body": "आपल्या जतन केलेल्या नामनिर्देशनावर अद्याप आधार ई-स्वाक्षरी झालेली नाही.",
+  "alert-transfer-title": "मागील सेवा हस्तांतरित करता येते",
+  "alert-transfer-body": "आपला Northwind Consulting सदस्य आयडी हस्तांतरणासाठी पात्र आहे.",
+  "notice-passbook-posting-title": "पासबुक लेजर पोस्टिंग",
+  "notice-passbook-posting-body":
+    "ECR अद्यतनानंतर सप्टेंबर–ऑक्टोबर 2025 चे वेतन महिने पोस्ट केले जात आहेत. काही योगदाने तात्पुरती न दिसणे अपेक्षित आहे.",
+  "notice-nomination-title": "ई-नामनिर्देशन अनिवार्य आहे",
+  "notice-nomination-body":
+    "EPF योजनेअंतर्गत सदस्यांनी नामनिर्देशन दाखल करणे अनिवार्य आहे. सेवेदरम्यान आपण ई-नामनिर्देशन दाखल किंवा अद्ययावत करू शकता.",
+  "notice-jeevan-pramaan-title": "डिजिटल जीवन प्रमाणपत्र",
+  "notice-jeevan-pramaan-body":
+    "निवृत्तीवेतनधारक Facial Authentication Technology वापरून घरून Jeevan Pramaan सादर करू शकतात.",
+  "notice-fraud-title": "फसवणुकीपासून सावध राहा",
+  "notice-fraud-body":
+    "EPFO कधीही कॉल, WhatsApp किंवा सोशल मीडियावर UAN, पासवर्ड, आधार, PAN, बँक तपशील किंवा OTP मागत नाही.",
+};

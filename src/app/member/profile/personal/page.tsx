@@ -5,20 +5,22 @@ import { AlertBanner } from "@/components/ui/alert";
 import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
 import { indianStates } from "@/lib/data/mock-member";
+import { useT } from "@/lib/i18n/locale-context";
 
 export default function PersonalProfilePage() {
   const { session, updateProfile } = useAuth();
+  const t = useT();
   const [saved, setSaved] = useState(false);
   if (!session) return null;
   const p = session.profile;
 
   return (
     <div>
-      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "Personal details" }]} />
-      <PageHeader title="Edit personal details" description="This form saves here. It does not redirect to member ID." />
+      <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("screens.profile.sections.personal.title") }]} />
+      <PageHeader title={t("screens.profile.personal.editTitle")} description={t("screens.profile.personal.description")} />
       {saved ? (
-        <AlertBanner tone="success" title="Saved" className="mb-5">
-          Personal details updated for UAN {session.uan}.
+        <AlertBanner tone="success" title={t("screens.profile.personal.savedTitle")} className="mb-5">
+          {t("screens.profile.personal.savedBody", { uan: session.uan })}
         </AlertBanner>
       ) : null}
       <Surface>
@@ -38,27 +40,27 @@ export default function PersonalProfilePage() {
           }}
         >
           <label>
-            <span className="label">Full name</span>
+            <span className="label">{t("screens.profile.personal.fullName")}</span>
             <input className="input" name="name" defaultValue={p.name} />
           </label>
           <label>
-            <span className="label">Father / mother name</span>
+            <span className="label">{t("screens.profile.personal.parentName")}</span>
             <input className="input" name="fatherName" defaultValue={p.fatherName} />
           </label>
           <label>
-            <span className="label">Gender</span>
+            <span className="label">{t("screens.profile.personal.gender")}</span>
             <select className="input" name="gender" defaultValue={p.gender}>
-              <option>Female</option>
-              <option>Male</option>
-              <option>Other</option>
+              <option value="Female">{t("screens.profile.personal.female")}</option>
+              <option value="Male">{t("screens.profile.personal.male")}</option>
+              <option value="Other">{t("screens.profile.personal.other")}</option>
             </select>
           </label>
           <label>
-            <span className="label">Date of birth</span>
+            <span className="label">{t("screens.common.dob")}</span>
             <input className="input" type="date" name="dateOfBirth" defaultValue={p.dateOfBirth} />
           </label>
           <label className="md:col-span-2">
-            <span className="label">State (A–Z)</span>
+            <span className="label">{t("screens.profile.personal.state")}</span>
             <select className="input" name="state" defaultValue={p.state}>
               {indianStates.map((s) => (
                 <option key={s}>{s}</option>
@@ -66,7 +68,7 @@ export default function PersonalProfilePage() {
             </select>
           </label>
           <button type="submit" className="btn-primary w-fit">
-            Save personal details
+            {t("screens.profile.personal.save")}
           </button>
         </form>
       </Surface>

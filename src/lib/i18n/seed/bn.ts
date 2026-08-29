@@ -1,0 +1,71 @@
+import type { SeedDictionary } from "@/lib/i18n/seed/en";
+
+export const seedBn: SeedDictionary = {
+  "remark-annual-interest": "বার্ষিক সুদ জমা হয়েছে",
+  "remark-monthly-contribution": "মাসিক অবদান",
+  "archive-closed-member-id":
+    "চাকরি ছাড়ার তারিখের পরের আগের কর্মসংস্থান। বর্তমান সেবার তথ্য যাতে লাইভ পাসবুকে স্পষ্ট থাকে, তাই এটি এখানে রাখা হয়েছে।",
+  "archive-legacy-pre-uan":
+    "UAN-পূর্ব পুরনো PF হিসাব। এই মজুরি মাসগুলি লাইভ সদস্য পাসবুকে পোস্ট করা হয়নি।",
+  "gender-female": "মহিলা",
+  "gender-male": "পুরুষ",
+  "gender-transgender": "রূপান্তরকামী",
+  "relation-father": "পিতা",
+  "relation-mother": "মাতা",
+  "relation-spouse": "স্বামী/স্ত্রী",
+  "relation-son": "পুত্র",
+  "relation-daughter": "কন্যা",
+  "relation-brother": "ভাই",
+  "relation-sister": "বোন",
+  "claim-title-advance-medical": "PF অগ্রিম — চিকিৎসা",
+  "claim-purpose-medical": "চিকিৎসা",
+  "document-supporting": "সহায়ক নথি",
+  "claim-event-submitted": "দাবি জমা দেওয়া হয়েছে",
+  "claim-event-submitted-body": "অনলাইন দাবি গ্রহণ করা হয়েছে।",
+  "claim-event-approved": "দাবি অনুমোদিত",
+  "claim-event-approved-body": "যোগ্যতা ও ব্যাংক যাচাই সম্পন্ন হয়েছে।",
+  "claim-event-settled": "অর্থপ্রদান নিষ্পত্তি হয়েছে",
+  "claim-event-settled-body": "যাচাইকৃত ব্যাংক হিসাবে অর্থ জমা হয়েছে।",
+  "claim-decision-medical-limit": "যোগ্য চিকিৎসা অগ্রিমের সীমার মধ্যে অনুমোদিত।",
+  "grievance-category-contribution": "PF অবদান ও পাসবুক",
+  "grievance-category-transfer": "PF হিসাব স্থানান্তর",
+  "grievance-subcategory-not-reflected": "অবদান দেখা যাচ্ছে না",
+  "grievance-subcategory-transfer-status": "স্থানান্তরের স্থিতি হালনাগাদ হয়নি",
+  "grievance-subject-missing-contribution": "পাসবুকে জুন 2026-এর অবদান নেই",
+  "grievance-body-missing-contribution":
+    "নিয়োগকর্তা অবদানটি কেটে নিয়েছেন, কিন্তু আমার সদস্য পাসবুকে তা দেখা যাচ্ছে না।",
+  "grievance-subject-transfer-status": "আগের সেবা স্থানান্তরের স্থিতি",
+  "grievance-body-transfer-status":
+    "স্থানান্তরের পর সেবার ইতিহাসে আমার আগের সদস্য আইডি দেখা যায়নি।",
+  "office-bandra": "আঞ্চলিক কার্যালয়, Bandra",
+  "office-delhi-south": "আঞ্চলিক কার্যালয়, Delhi South",
+  "grievance-event-registered": "অভিযোগ নিবন্ধিত",
+  "grievance-event-registered-body": "অভিযোগ গ্রহণ করে প্রাপ্তিস্বীকার তৈরি করা হয়েছে।",
+  "grievance-event-routed": "ক্ষেত্রীয় কার্যালয়ে পাঠানো হয়েছে",
+  "grievance-event-routed-body": "সংযুক্ত সদস্য আইডি ব্যবহার করে স্বয়ংক্রিয়ভাবে পাঠানো হয়েছে।",
+  "grievance-event-examination": "পরীক্ষাধীন",
+  "grievance-event-examination-ledger":
+    "ক্ষেত্রীয় কার্যালয় প্রতিষ্ঠানের অবদানের খতিয়ান চেয়েছে।",
+  "grievance-event-registered-delhi-body": "অভিযোগ গ্রহণ করে Delhi South-এ পাঠানো হয়েছে।",
+  "grievance-event-reconciled-body": "সদস্য হিসাবের রেকর্ড মিলিয়ে দেখা হয়েছে।",
+  "grievance-event-resolved": "সমাধান হয়েছে",
+  "grievance-event-resolved-body": "আগের সেবা এখন সদস্যের সেবার ইতিহাসে দেখা যাচ্ছে।",
+  "nomination-event-draft": "খসড়া সংরক্ষিত",
+  "nomination-event-draft-body": "পরিবার ও EPF নমিনির বিবরণ পরে ব্যবহারের জন্য সংরক্ষণ করা হয়েছে।",
+  "alert-nomination-title": "ই-নমিনেশন সম্পূর্ণ করুন",
+  "alert-nomination-body": "আপনার সংরক্ষিত নমিনেশনে এখনও Aadhaar ই-সাইন করা হয়নি।",
+  "alert-transfer-title": "আগের সেবা স্থানান্তর করা যাবে",
+  "alert-transfer-body": "আপনার Northwind Consulting সদস্য আইডি স্থানান্তরের যোগ্য।",
+  "notice-passbook-posting-title": "পাসবুক খতিয়ান পোস্টিং",
+  "notice-passbook-posting-body":
+    "ECR আপগ্রেডের পর সেপ্টেম্বর–অক্টোবর 2025-এর মজুরি মাস পোস্ট করা হচ্ছে। সাময়িকভাবে কয়েকটি অবদান দেখা না-ও যেতে পারে।",
+  "notice-nomination-title": "ই-নমিনেশন বাধ্যতামূলক",
+  "notice-nomination-body":
+    "EPF প্রকল্পের অধীনে সদস্যদের নমিনেশন দাখিল করা বাধ্যতামূলক। চাকরির সময় আপনি ই-নমিনেশন দাখিল বা হালনাগাদ করতে পারেন।",
+  "notice-jeevan-pramaan-title": "ডিজিটাল জীবন শংসাপত্র",
+  "notice-jeevan-pramaan-body":
+    "পেনশনভোগীরা Facial Authentication Technology ব্যবহার করে বাড়ি থেকে Jeevan Pramaan জমা দিতে পারেন।",
+  "notice-fraud-title": "প্রতারণা থেকে সতর্ক থাকুন",
+  "notice-fraud-body":
+    "EPFO কখনও ফোন, WhatsApp বা সামাজিক মাধ্যমে UAN, পাসওয়ার্ড, Aadhaar, PAN, ব্যাংকের বিবরণ বা OTP চায় না।",
+};

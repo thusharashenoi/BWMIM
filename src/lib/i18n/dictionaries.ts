@@ -7,8 +7,49 @@ import { mr } from "@/lib/i18n/locales/mr";
 import { pa } from "@/lib/i18n/locales/pa";
 import { ta } from "@/lib/i18n/locales/ta";
 import { te } from "@/lib/i18n/locales/te";
+import { screensEn, type ScreensDictionary } from "@/lib/i18n/screens/en";
+import { screensBn } from "@/lib/i18n/screens/bn";
+import { screensGu } from "@/lib/i18n/screens/gu";
+import { screensHi } from "@/lib/i18n/screens/hi";
+import { screensKn } from "@/lib/i18n/screens/kn";
+import { screensMl } from "@/lib/i18n/screens/ml";
+import { screensMr } from "@/lib/i18n/screens/mr";
+import { screensPa } from "@/lib/i18n/screens/pa";
+import { screensTa } from "@/lib/i18n/screens/ta";
+import { screensTe } from "@/lib/i18n/screens/te";
+import { servicesEn, type ServicesDictionary } from "@/lib/i18n/services/en";
+import { servicesBn } from "@/lib/i18n/services/bn";
+import { servicesGu } from "@/lib/i18n/services/gu";
+import { servicesHi } from "@/lib/i18n/services/hi";
+import { servicesKn } from "@/lib/i18n/services/kn";
+import { servicesMl } from "@/lib/i18n/services/ml";
+import { servicesMr } from "@/lib/i18n/services/mr";
+import { servicesPa } from "@/lib/i18n/services/pa";
+import { servicesTa } from "@/lib/i18n/services/ta";
+import { servicesTe } from "@/lib/i18n/services/te";
+import { grievanceDeskEn, type GrievanceDeskDictionary } from "@/lib/i18n/grievance-desk/en";
+import { grievanceDeskBn } from "@/lib/i18n/grievance-desk/bn";
+import { grievanceDeskGu } from "@/lib/i18n/grievance-desk/gu";
+import { grievanceDeskHi } from "@/lib/i18n/grievance-desk/hi";
+import { grievanceDeskKn } from "@/lib/i18n/grievance-desk/kn";
+import { grievanceDeskMl } from "@/lib/i18n/grievance-desk/ml";
+import { grievanceDeskMr } from "@/lib/i18n/grievance-desk/mr";
+import { grievanceDeskPa } from "@/lib/i18n/grievance-desk/pa";
+import { grievanceDeskTa } from "@/lib/i18n/grievance-desk/ta";
+import { grievanceDeskTe } from "@/lib/i18n/grievance-desk/te";
+import { seedEn, type SeedDictionary } from "@/lib/i18n/seed/en";
+import { seedBn } from "@/lib/i18n/seed/bn";
+import { seedGu } from "@/lib/i18n/seed/gu";
+import { seedHi } from "@/lib/i18n/seed/hi";
+import { seedKn } from "@/lib/i18n/seed/kn";
+import { seedMl } from "@/lib/i18n/seed/ml";
+import { seedMr } from "@/lib/i18n/seed/mr";
+import { seedPa } from "@/lib/i18n/seed/pa";
+import { seedTa } from "@/lib/i18n/seed/ta";
+import { seedTe } from "@/lib/i18n/seed/te";
 
-export const en = {
+/** Chrome, navigation and page-level copy shared by every locale pack. */
+export const enBase = {
   brand: {
     org: "Employees' Provident Fund Organisation",
     orgHi: "कर्मचारी भविष्य निधि संगठन",
@@ -164,9 +205,17 @@ export const en = {
   },
 };
 
-export type Dictionary = typeof en;
+export type BaseDictionary = typeof enBase;
 
-export const hi: Dictionary = {
+/** A locale pack is its base copy plus the independently translated namespaces. */
+export type Dictionary = BaseDictionary & {
+  screens: ScreensDictionary;
+  services: ServicesDictionary;
+  seed: SeedDictionary;
+  grievanceDesk: GrievanceDeskDictionary;
+};
+
+export const hiBase: BaseDictionary = {
   brand: {
     org: "कर्मचारी भविष्य निधि संगठन",
     orgHi: "Employees' Provident Fund Organisation",
@@ -322,17 +371,27 @@ export const hi: Dictionary = {
   },
 };
 
-export const dictionaries: Record<Locale, typeof en> = {
+const compose = (
+  base: BaseDictionary,
+  screens: ScreensDictionary,
+  services: ServicesDictionary,
+  seed: SeedDictionary,
+  grievanceDesk: GrievanceDeskDictionary,
+): Dictionary => ({ ...base, screens, services, seed, grievanceDesk });
+
+export const en = compose(enBase, screensEn, servicesEn, seedEn, grievanceDeskEn);
+
+export const dictionaries: Record<Locale, Dictionary> = {
   en,
-  hi,
-  ta,
-  te,
-  bn,
-  mr,
-  gu,
-  kn,
-  ml,
-  pa,
+  hi: compose(hiBase, screensHi, servicesHi, seedHi, grievanceDeskHi),
+  ta: compose(ta, screensTa, servicesTa, seedTa, grievanceDeskTa),
+  te: compose(te, screensTe, servicesTe, seedTe, grievanceDeskTe),
+  bn: compose(bn, screensBn, servicesBn, seedBn, grievanceDeskBn),
+  mr: compose(mr, screensMr, servicesMr, seedMr, grievanceDeskMr),
+  gu: compose(gu, screensGu, servicesGu, seedGu, grievanceDeskGu),
+  kn: compose(kn, screensKn, servicesKn, seedKn, grievanceDeskKn),
+  ml: compose(ml, screensMl, servicesMl, seedMl, grievanceDeskMl),
+  pa: compose(pa, screensPa, servicesPa, seedPa, grievanceDeskPa),
 };
 
 export const localeMeta: { id: Locale; label: string; native: string }[] = [

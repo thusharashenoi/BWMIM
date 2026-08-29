@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { DocumentMetadata, WorkflowStatus } from "@/types";
+import { useT } from "@/lib/i18n/locale-context";
 import { cn } from "@/lib/utils";
 
 const statusStyles: Record<string, string> = {
@@ -16,17 +17,33 @@ const statusStyles: Record<string, string> = {
   cancelled: "bg-slate-100 text-slate-700",
 };
 
+const documentCategoryKeys: Record<string, string> = {
+  "death-certificate": "deathCertificate",
+  "composite-claim": "compositeClaim",
+  "supporting-optional": "supportingOptional",
+  "supporting-employment-optional": "supportingEmploymentOptional",
+  "Death certificate / claimant proof": "deathCertificate",
+  "Composite claim supporting document": "compositeClaim",
+  "Supporting document (optional)": "supportingOptional",
+  "Supporting employment document (optional)": "supportingEmploymentOptional",
+};
+
 export function StatusBadge({ status }: { status: WorkflowStatus | string }) {
+  const t = useT();
+  const key = `screens.status.${status}`;
+  const translated = t(key);
+  const label = translated === key ? status.replaceAll("-", " ") : translated;
   return (
-    <span className={cn("inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize", statusStyles[status] ?? statusStyles.draft)}>
-      {status.replaceAll("-", " ")}
+    <span className={cn("inline-flex rounded-full px-2.5 py-1 text-xs font-semibold", translated === key && "capitalize", statusStyles[status] ?? statusStyles.draft)}>
+      {label}
     </span>
   );
 }
 
 export function StepIndicator({ steps, current }: { steps: string[]; current: number }) {
+  const t = useT();
   return (
-    <ol className="mb-8 grid gap-2 sm:grid-flow-col sm:auto-cols-fr" aria-label="Progress">
+    <ol className="mb-8 grid gap-2 sm:grid-flow-col sm:auto-cols-fr" aria-label={t("screens.widgets.progress")}>
       {steps.map((step, index) => (
         <li
           key={step}
@@ -46,11 +63,12 @@ export function StepIndicator({ steps, current }: { steps: string[]; current: nu
 }
 
 export function MockOtp({ onVerified }: { onVerified: () => void }) {
+  const t = useT();
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const verify = () => {
     if (otp !== "123456") {
-      setError("Enter the demo OTP 123456.");
+      setError(t("screens.widgets.otpError"));
       return;
     }
     setError("");
@@ -58,7 +76,7 @@ export function MockOtp({ onVerified }: { onVerified: () => void }) {
   };
   return (
     <div className="rounded-2xl border border-navy-100 bg-navy-50 p-4">
-      <label htmlFor="mock-otp" className="label">OTP sent to your Aadhaar-linked mobile</label>
+      <label htmlFor="mock-otp" className="label">{t("screens.common.otpLabel")}</label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input
           id="mock-otp"
@@ -67,13 +85,13 @@ export function MockOtp({ onVerified }: { onVerified: () => void }) {
           maxLength={6}
           value={otp}
           onChange={(event) => setOtp(event.target.value.replace(/\D/g, ""))}
-          placeholder="Demo OTP: 123456"
+          placeholder={t("screens.common.otpDemo")}
           aria-describedby={error ? "otp-error" : undefined}
         />
-        <button type="button" className="btn-primary" onClick={verify}>Verify OTP</button>
+        <button type="button" className="btn-primary" onClick={verify}>{t("screens.common.otpVerify")}</button>
       </div>
       {error ? <p id="otp-error" role="alert" className="mt-2 text-sm text-rose-700">{error}</p> : null}
-      <p className="mt-2 text-xs text-navy-600">Prototype only. No SMS is sent.</p>
+      <p className="mt-2 text-xs text-navy-600">{t("screens.widgets.otpNoSms")}</p>
     </div>
   );
 }
@@ -85,9 +103,12 @@ export function DocumentMetadataSelector({
   category: string;
   onAdd: (document: DocumentMetadata) => void;
 }) {
+  const t = useT();
+  const categoryKey = documentCategoryKeys[category];
+  const translatedCategory = categoryKey ? t(`screens.widgets.documentCategories.${categoryKey}`) : category;
   return (
     <label className="block rounded-2xl border border-dashed border-navy-300 bg-navy-50 p-4">
-      <span className="label">Add {category}</span>
+      <span className="label">{t("screens.widgets.addDocumentCategory", { category: translatedCategory })}</span>
       <input
         type="file"
         className="block w-full text-sm text-navy-700 file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-4 file:py-2 file:font-semibold"
@@ -105,7 +126,7 @@ export function DocumentMetadataSelector({
           event.target.value = "";
         }}
       />
-      <span className="mt-2 block text-xs text-navy-600">Only file name, type and size are stored for this mock.</span>
+      <span className="mt-2 block text-xs text-navy-600">{t("screens.widgets.documentMetadataNote")}</span>
     </label>
   );
 }

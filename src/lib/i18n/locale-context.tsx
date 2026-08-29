@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { Locale } from "@/types";
-import { dictionaries, type Dictionary } from "@/lib/i18n/dictionaries";
+import { dictionaries, en, type Dictionary } from "@/lib/i18n/dictionaries";
 
 const STORAGE_KEY = "epfo.locale";
 
@@ -14,14 +14,14 @@ type LocaleContextValue = {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
-function getByPath(dict: Dictionary, path: string): string {
+function getByPath(dict: Dictionary, path: string): string | undefined {
   const parts = path.split(".");
   let node: unknown = dict;
   for (const part of parts) {
-    if (typeof node !== "object" || node === null || !(part in node)) return path;
+    if (typeof node !== "object" || node === null || !(part in node)) return undefined;
     node = (node as Record<string, unknown>)[part];
   }
-  return typeof node === "string" ? node : path;
+  return typeof node === "string" ? node : undefined;
 }
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
@@ -70,7 +70,9 @@ export function useLocale() {
 export function useT() {
   const { t } = useLocale();
   return (path: string, vars?: Record<string, string | number>) => {
-    let text = getByPath(t, path);
+    // Fall back to English so an untranslated string degrades to readable copy
+    // rather than surfacing the raw key path.
+    let text = getByPath(t, path) ?? getByPath(en, path) ?? path;
     if (vars) {
       for (const [key, value] of Object.entries(vars)) {
         text = text.replace(`{${key}}`, String(value));

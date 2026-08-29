@@ -2,21 +2,23 @@
 
 import { Breadcrumbs, PageHeader, Surface } from "@/components/ui/page-header";
 import { useAuth } from "@/lib/auth/auth-context";
+import { useT } from "@/lib/i18n/locale-context";
 
 export default function KycPage() {
   const { session } = useAuth();
+  const t = useT();
   if (!session) return null;
 
   const rows = [
-    ["Aadhaar", session.profile.aadhaar, session.kyc.aadhaar],
-    ["PAN", session.profile.pan, session.kyc.pan],
-    ["Bank", session.profile.accountNumber, session.kyc.bank],
+    [t("screens.profile.kyc.aadhaar"), session.profile.aadhaar, session.kyc.aadhaar],
+    [t("screens.profile.kyc.pan"), session.profile.pan, session.kyc.pan],
+    [t("screens.profile.kyc.bank"), session.profile.accountNumber, session.kyc.bank],
   ];
 
   return (
     <div>
-      <Breadcrumbs items={[{ href: "/member/profile", label: "Manage" }, { label: "KYC" }]} />
-      <PageHeader title="KYC" description="Seeding status for Aadhaar, PAN and bank. Bank number edits live on the bank page." />
+      <Breadcrumbs items={[{ href: "/member/profile", label: t("member.manageProfile") }, { label: t("member.kyc") }]} />
+      <PageHeader title={t("member.kyc")} description={t("screens.profile.kyc.description")} />
       <Surface>
         <div className="space-y-3">
           {rows.map(([label, value, status]) => (
@@ -26,7 +28,7 @@ export default function KycPage() {
                 <p className="font-semibold">{value}</p>
               </div>
               <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold capitalize text-emerald-800">
-                {status}
+                {t(`screens.kyc.${status}`)}
               </span>
             </div>
           ))}

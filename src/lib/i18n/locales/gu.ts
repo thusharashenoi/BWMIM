@@ -1,6 +1,6 @@
-import type { Dictionary } from "@/lib/i18n/dictionaries";
+import type { BaseDictionary } from "@/lib/i18n/dictionaries";
 
-export const gu: Dictionary = {
+export const gu: BaseDictionary = {
   brand: {
     org: "કર્મચારી ભવિષ્ય નિધિ સંગઠન",
     orgHi: "कर्मचारी भविष्य निधि संगठन",

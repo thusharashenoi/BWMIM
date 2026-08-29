@@ -1,6 +1,6 @@
-import type { Dictionary } from "@/lib/i18n/dictionaries";
+import type { BaseDictionary } from "@/lib/i18n/dictionaries";
 
-export const te: Dictionary = {
+export const te: BaseDictionary = {
   brand: {
     org: "ఉద్యోగుల భవిష్య నిధి సంస్థ",
     orgHi: "कर्मचारी भविष्य निधि संगठन",
